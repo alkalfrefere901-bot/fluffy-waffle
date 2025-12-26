@@ -74,6 +74,27 @@ export default function AboutPage() {
           <MaterialIcons name="arrow-forward-ios" size={18} color={colors.textSecondary} />
         </TouchableOpacity>
 
+        {/* App Link */}
+        <View style={styles.linkCard}>
+          <View style={styles.linkHeader}>
+            <MaterialIcons name="link" size={24} color={colors.primary} />
+            <Text style={styles.linkTitle}>رابط التطبيق</Text>
+          </View>
+          <TouchableOpacity 
+            style={styles.linkContent}
+            onPress={async () => {
+              const appUrl = 'https://kwai-family.preview.emergentagent.com';
+              const Clipboard = await import('expo-clipboard');
+              await Clipboard.setStringAsync(appUrl);
+              Alert.alert('تم النسخ!', 'تم نسخ رابط التطبيق بنجاح');
+            }}
+          >
+            <Text style={styles.linkText}>https://kwai-family.preview.emergentagent.com</Text>
+            <MaterialIcons name="content-copy" size={20} color={colors.primary} />
+          </TouchableOpacity>
+          <Text style={styles.linkHint}>اضغط لنسخ الرابط</Text>
+        </View>
+
         <View style={styles.footer}>
           <Text style={styles.copyrightText}>وكالة عزّت التركي © 2025</Text>
           <Text style={styles.rightsText}>جميع الحقوق محفوظة</Text>
