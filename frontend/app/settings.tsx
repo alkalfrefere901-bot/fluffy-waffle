@@ -151,33 +151,32 @@ export default function SettingsPage() {
             style={styles.shareCard}
             onPress={async () => {
               const appUrl = 'https://kwai-family.preview.emergentagent.com';
-              Alert.alert(
-                'مشاركة التطبيق',
-                'اختر الإجراء',
-                [
-                  {
-                    text: 'نسخ الرابط',
-                    onPress: async () => {
-                      const Clipboard = await import('expo-clipboard');
-                      await Clipboard.setStringAsync(appUrl);
-                      Alert.alert('تم النسخ!', 'تم نسخ رابط التطبيق بنجاح');
-                    },
-                  },
-                  {
-                    text: 'مشاركة',
-                    onPress: () => {
-                      const { Share } = require('react-native');
-                      Share.share({
-                        message: `📱 تطبيق وكالة عزّت التركي\n\n🔗 حمّل التطبيق الآن:\n${appUrl}\n\n🏆 وكالة عزّت التركي © 2025`,
-                      });
-                    },
-                  },
-                  {
-                    text: 'إلغاء',
-                    style: 'cancel',
-                  },
-                ]
-              );
+              const shareData = {
+                title: 'تطبيق وكالة عزّت التركي',
+                text: '📱 تطبيق وكالة عزّت التركي\n\n🔗 حمّل التطبيق الآن:\n',
+                url: appUrl,
+              };
+
+              try {
+                // Try to use native Web Share API
+                if (typeof navigator !== 'undefined' && navigator.share) {
+                  await navigator.share(shareData);
+                } else {
+                  // Fallback to clipboard copy
+                  const Clipboard = await import('expo-clipboard');
+                  await Clipboard.setStringAsync(appUrl);
+                  Alert.alert('تم النسخ!', 'تم نسخ رابط التطبيق. يمكنك الآن مشاركته عبر واتساب أو أي تطبيق آخر.');
+                }
+              } catch (error: any) {
+                // User cancelled share or error occurred
+                if (error.name !== 'AbortError') {
+                  // If share was cancelled, don't show error
+                  // Otherwise, fallback to copy
+                  const Clipboard = await import('expo-clipboard');
+                  await Clipboard.setStringAsync(appUrl);
+                  Alert.alert('تم النسخ!', 'تم نسخ رابط التطبيق بنجاح');
+                }
+              }
             }}
           >
             <View style={[styles.iconContainer, { backgroundColor: colors.info + '20' }]}>
