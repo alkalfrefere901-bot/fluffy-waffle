@@ -1,64 +1,106 @@
 import React from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Platform, Alert, Linking, Switch } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Platform, Alert, Linking } from 'react-native';
 import { useRouter } from 'expo-router';
 import { MaterialIcons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { StatusBar } from 'expo-status-bar';
-import * as Clipboard from 'expo-clipboard';
 import { useTheme } from './contexts/ThemeContext';
+import { useApp } from './contexts/AppContext';
 
 export default function SettingsPage() {
   const router = useRouter();
-  const { colors, isDark, themeMode, toggleTheme } = useTheme();
+  const { colors, isDark } = useTheme();
+  const { userProfile } = useApp();
 
-  const contacts = [
+  const settingsSections = [
     {
-      title: 'حساب الوكيل عزت',
-      subtitle: 'اضغط لنسخ رابط كواي للوكيل',
-      icon: 'person',
-      iconLibrary: 'MaterialIcons',
-      color: '#FFA726',
-      link: 'https://k.kwai.com/u/@Ezzat-El-Turkey/Clu3S6se'
+      title: 'الحساب',
+      items: [
+        {
+          icon: 'account-circle',
+          iconLib: 'MaterialCommunityIcons',
+          label: 'الحساب والملف الشخصي',
+          route: '/settings/profile',
+          color: '#42A5F5',
+        },
+        {
+          icon: 'bell',
+          iconLib: 'MaterialCommunityIcons',
+          label: 'الإشعارات',
+          route: '/settings/notifications',
+          color: '#FFA726',
+        },
+      ],
     },
     {
-      title: 'حساب المطور (تيسلا)',
-      subtitle: 'اضغط لنسخ رابط كواي للمطور',
-      icon: 'code-tags',
-      iconLibrary: 'MaterialCommunityIcons',
-      color: '#42A5F5',
-      link: 'https://k.kwai.com/u/@te7slaa/TtweF9CV'
-    }
+      title: 'المظهر والعرض',
+      items: [
+        {
+          icon: 'palette',
+          iconLib: 'MaterialIcons',
+          label: 'المظهر والثيم',
+          route: '/settings/appearance',
+          color: '#AB47BC',
+        },
+        {
+          icon: 'translate',
+          iconLib: 'MaterialIcons',
+          label: 'اللغة والمنطقة',
+          route: '/settings/language',
+          color: '#26A69A',
+        },
+      ],
+    },
+    {
+      title: 'التطبيق',
+      items: [
+        {
+          icon: 'settings-applications',
+          iconLib: 'MaterialIcons',
+          label: 'إعدادات التطبيق',
+          route: '/settings/app-settings',
+          color: '#66BB6A',
+        },
+        {
+          icon: 'shield-check',
+          iconLib: 'MaterialCommunityIcons',
+          label: 'الخصوصية والأمان',
+          route: '/settings/privacy',
+          color: '#EF5350',
+        },
+      ],
+    },
+    {
+      title: 'المساعدة',
+      items: [
+        {
+          icon: 'help-circle',
+          iconLib: 'MaterialCommunityIcons',
+          label: 'المساعدة والدعم',
+          route: '/settings/support',
+          color: '#5C6BC0',
+        },
+        {
+          icon: 'star',
+          iconLib: 'MaterialIcons',
+          label: 'التقييم والمشاركة',
+          route: '/settings/rate',
+          color: '#FFD54F',
+        },
+        {
+          icon: 'info',
+          iconLib: 'MaterialIcons',
+          label: 'حول التطبيق',
+          route: '/settings/about',
+          color: '#78909C',
+        },
+      ],
+    },
   ];
 
-  const handleLinkPress = async (link: string, title: string) => {
-    Alert.alert(
-      'اختر الإجراء',
-      title,
-      [
-        {
-          text: 'نسخ الرابط',
-          onPress: async () => {
-            await Clipboard.setStringAsync(link);
-            Alert.alert('تم النسخ!', 'تم نسخ الرابط! اذهب للصقه في المتصفح.');
-          }
-        },
-        {
-          text: 'فتح الرابط',
-          onPress: () => {
-            Linking.openURL(link).catch(() => {
-              Alert.alert('خطأ', 'لا يمكن فتح الرابط');
-            });
-          }
-        },
-        {
-          text: 'إلغاء',
-          style: 'cancel'
-        }
-      ]
-    );
-  };
-
-  const handleThemeChange = (value: boolean) => {
-    toggleTheme(value ? 'dark' : 'light');
+  const handleWhatsAppContact = () => {
+    Linking.openURL('https://wa.me/201008072230').catch(() => {
+      Alert.alert('خطأ', 'لا يمكن فتح الواتساب');
+    });
   };
 
   const styles = createStyles(colors);
@@ -76,60 +118,57 @@ export default function SettingsPage() {
       </View>
 
       <ScrollView style={styles.content} contentContainerStyle={styles.contentContainer}>
-        {/* Theme Section */}
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>المظهر</Text>
-          <View style={styles.settingCard}>
-            <View style={styles.settingRow}>
-              <MaterialIcons name="brightness-6" size={24} color={colors.warning} />
-              <View style={styles.settingInfo}>
-                <Text style={styles.settingTitle}>الوضع الداكن</Text>
-                <Text style={styles.settingSubtitle}>
-                  {isDark ? 'مفعّل' : 'غير مفعّل'}
-                </Text>
-              </View>
-              <Switch
-                value={themeMode === 'dark'}
-                onValueChange={handleThemeChange}
-                trackColor={{ false: colors.border, true: colors.primary }}
-                thumbColor={isDark ? '#FFF' : '#f4f3f4'}
-              />
+        {/* Profile Card */}
+        <TouchableOpacity style={styles.profileCard} onPress={() => router.push('/settings/profile')}>
+          <View style={styles.avatarContainer}>
+            <MaterialIcons name="account-circle" size={60} color={colors.primary} />
+          </View>
+          <View style={styles.profileInfo}>
+            <Text style={styles.profileName}>{userProfile.name}</Text>
+            <Text style={styles.profileLevel}>{userProfile.membershipLevel}</Text>
+            <View style={styles.statusBadge}>
+              <View style={[styles.statusDot, { backgroundColor: userProfile.isActive ? '#66BB6A' : '#EF5350' }]} />
+              <Text style={styles.statusText}>{userProfile.isActive ? 'نشط' : 'غير نشط'}</Text>
             </View>
           </View>
-        </View>
+          <MaterialIcons name="edit" size={24} color={colors.textSecondary} />
+        </TouchableOpacity>
 
-        {/* Contacts Section */}
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>معلومات التواصل</Text>
-          {contacts.map((contact, index) => (
-            <View key={index}>
+        {/* WhatsApp Contact Button */}
+        <TouchableOpacity style={styles.whatsappButton} onPress={handleWhatsAppContact}>
+          <MaterialCommunityIcons name="whatsapp" size={24} color="#FFF" />
+          <Text style={styles.whatsappText}>تواصل وتساب مع الوكيل</Text>
+        </TouchableOpacity>
+
+        {/* Settings Sections */}
+        {settingsSections.map((section, sectionIndex) => (
+          <View key={sectionIndex} style={styles.section}>
+            <Text style={styles.sectionTitle}>{section.title}</Text>
+            {section.items.map((item, itemIndex) => (
               <TouchableOpacity
-                style={styles.contactCard}
-                onPress={() => handleLinkPress(contact.link, contact.title)}
-                activeOpacity={0.7}
+                key={itemIndex}
+                style={styles.settingItem}
+                onPress={() => router.push(item.route)}
               >
-                <View style={[styles.iconContainer, { backgroundColor: contact.color + '20' }]}>
-                  {contact.iconLibrary === 'MaterialIcons' ? (
-                    <MaterialIcons name={contact.icon as any} size={40} color={contact.color} />
+                <View style={[styles.iconContainer, { backgroundColor: item.color + '20' }]}>
+                  {item.iconLib === 'MaterialIcons' ? (
+                    <MaterialIcons name={item.icon as any} size={24} color={item.color} />
                   ) : (
-                    <MaterialCommunityIcons name={contact.icon as any} size={40} color={contact.color} />
+                    <MaterialCommunityIcons name={item.icon as any} size={24} color={item.color} />
                   )}
                 </View>
-                <View style={styles.contactInfo}>
-                  <Text style={styles.contactTitle}>{contact.title}</Text>
-                  <Text style={styles.contactSubtitle}>{contact.subtitle}</Text>
-                </View>
+                <Text style={styles.settingLabel}>{item.label}</Text>
                 <MaterialIcons name="arrow-forward-ios" size={18} color={colors.textSecondary} />
               </TouchableOpacity>
-              {index < contacts.length - 1 && <View style={styles.divider} />}
-            </View>
-          ))}
-        </View>
+            ))}
+          </View>
+        ))}
 
-        {/* App Info */}
-        <View style={styles.appInfo}>
-          <Text style={styles.appInfoText}>تطبيق وكالة عزت</Text>
-          <Text style={styles.appInfoText}>الإصدار 1.0.0</Text>
+        {/* App Version */}
+        <View style={styles.versionContainer}>
+          <Text style={styles.versionText}>تطبيق وكالة عزت</Text>
+          <Text style={styles.versionText}>الإصدار 1.0.0</Text>
+          <Text style={styles.copyrightText}>وكالة عزّت التركي © 2025</Text>
         </View>
       </ScrollView>
     </View>
@@ -164,87 +203,110 @@ const createStyles = (colors: any) => StyleSheet.create({
     flex: 1,
   },
   contentContainer: {
-    padding: 20,
+    padding: 16,
+  },
+  profileCard: {
+    backgroundColor: colors.card,
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: 16,
+    borderRadius: 12,
+    marginBottom: 16,
+  },
+  avatarContainer: {
+    marginRight: 12,
+  },
+  profileInfo: {
+    flex: 1,
+  },
+  profileName: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: colors.text,
+    textAlign: 'right',
+  },
+  profileLevel: {
+    fontSize: 14,
+    color: colors.textSecondary,
+    marginTop: 4,
+    textAlign: 'right',
+  },
+  statusBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 8,
+    alignSelf: 'flex-end',
+  },
+  statusDot: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+    marginLeft: 6,
+  },
+  statusText: {
+    fontSize: 12,
+    color: colors.textSecondary,
+  },
+  whatsappButton: {
+    backgroundColor: '#25D366',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 16,
+    borderRadius: 12,
+    marginBottom: 24,
+  },
+  whatsappText: {
+    color: '#FFF',
+    fontSize: 16,
+    fontWeight: 'bold',
+    marginRight: 8,
   },
   section: {
     marginBottom: 24,
   },
   sectionTitle: {
-    fontSize: 16,
+    fontSize: 14,
     fontWeight: 'bold',
     color: colors.textSecondary,
     marginBottom: 12,
     textAlign: 'right',
   },
-  settingCard: {
-    backgroundColor: colors.card,
-    borderRadius: 12,
-    padding: 16,
-  },
-  settingRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  settingInfo: {
-    flex: 1,
-    marginLeft: 12,
-  },
-  settingTitle: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: colors.text,
-    textAlign: 'right',
-    marginBottom: 4,
-  },
-  settingSubtitle: {
-    fontSize: 14,
-    color: colors.textSecondary,
-    textAlign: 'right',
-  },
-  contactCard: {
+  settingItem: {
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: colors.card,
     padding: 16,
     borderRadius: 12,
-    marginBottom: 12,
+    marginBottom: 8,
   },
   iconContainer: {
-    width: 60,
-    height: 60,
-    borderRadius: 30,
+    width: 40,
+    height: 40,
+    borderRadius: 20,
     justifyContent: 'center',
     alignItems: 'center',
-    marginRight: 16,
+    marginRight: 12,
   },
-  contactInfo: {
+  settingLabel: {
     flex: 1,
-  },
-  contactTitle: {
     fontSize: 16,
-    fontWeight: '600',
     color: colors.text,
-    marginBottom: 4,
     textAlign: 'right',
   },
-  contactSubtitle: {
-    fontSize: 14,
-    color: colors.textSecondary,
-    textAlign: 'right',
-  },
-  divider: {
-    height: 1,
-    backgroundColor: colors.border,
-    marginVertical: 8,
-  },
-  appInfo: {
+  versionContainer: {
     alignItems: 'center',
     marginTop: 20,
-    opacity: 0.6,
+    marginBottom: 40,
   },
-  appInfoText: {
+  versionText: {
     fontSize: 12,
     color: colors.textSecondary,
     marginBottom: 4,
+  },
+  copyrightText: {
+    fontSize: 10,
+    color: colors.textSecondary,
+    marginTop: 8,
   },
 });

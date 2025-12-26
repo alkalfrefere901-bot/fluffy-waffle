@@ -3,61 +3,57 @@ import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Platform } from '
 import { useRouter } from 'expo-router';
 import { MaterialIcons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { StatusBar } from 'expo-status-bar';
-import { useTheme } from './contexts/ThemeContext';
+import { useTheme } from '../contexts/ThemeContext';
+import { useApp } from '../contexts/AppContext';
 
 export default function AppGuidePage() {
   const router = useRouter();
   const { colors, isDark } = useTheme();
+  const { motivationalMessage } = useApp();
 
-  const guideItems = [
-    {
-      icon: 'rocket-launch',
-      iconLibrary: 'MaterialIcons',
-      title: 'مرحباً بك في وكالة عزت',
-      content: 'هذا التطبيق مصمم لمساعدة أعضاء الوكالة على فهم القوانين والقواعد بشكل سهل وسريع.'
-    },
+  const sections = [
     {
       icon: 'book-open-variant',
-      iconLibrary: 'MaterialCommunityIcons',
-      title: 'كيفية استخدام التطبيق',
-      content: 'تصفح الأقسام المختلفة من الشاشة الرئيسية:\n• قوانين الوكالة الصارمة\n• دستور وقوانين العائلة\n• فيديوهات الشرح\n• دليل التطبيق (هذه الصفحة)'
+      iconLib: 'MaterialCommunityIcons',
+      title: 'دليل شامل خطوة بخطوة',
+      content: 'هذا التطبيق وُجد ليساعدك من أول دخولك إلى الوكالة وحتى بناء اسمك بقوة على منصة كواي.\nشرح واضح، منظّم، وسهل التطبيق، لتعرف ما عليك فعله في كل مرحلة بدون تشتّت.',
+      emoji: '📘',
     },
     {
-      icon: 'gavel',
-      iconLibrary: 'MaterialIcons',
-      title: 'قوانين الوكالة',
-      content: 'اقرأ بعناية جميع قوانين الوكالة لضمان الامتثال الكامل. هذه القوانين ملزمة لجميع الأعضاء.'
+      icon: 'diamond',
+      iconLib: 'MaterialCommunityIcons',
+      title: 'ميزات الوكالة بشرح مبسّط',
+      content: 'ستتعرّف هنا على ميزات وكالة عزّت التركي بطريقة بسيطة وواضحة،\nمع توضيح كيف تستفيد منها عملياً، وما هو دورك داخل الوكالة لتحقيق أفضل النتائج.',
+      emoji: '💎',
+    },
+    {
+      icon: 'trophy',
+      iconLib: 'MaterialIcons',
+      title: 'نظام تحفيز وتطوير',
+      content: 'التطبيق يركّز على التطوير المستمر وبناء عقلية صانع محتوى ناجح.\nإرشادات ونصائح تساعدك على الاستمرار، تحسين الأداء، ورفع مستواك خطوة بخطوة.',
+      emoji: '🏆',
     },
     {
       icon: 'account-group',
-      iconLibrary: 'MaterialCommunityIcons',
-      title: 'دستور العائلة',
-      content: 'تعرف على القيم والمبادئ التي تحكم العائلة. يمكنك نسخ شعار العائلة مباشرة من التطبيق.'
+      iconLib: 'MaterialCommunityIcons',
+      title: 'روح العائلة والدعم',
+      content: 'وكالة عزّت التركي تقوم على التعاون والدعم المتبادل.\nهنا ستشعر بأنك جزء من فريق واحد، لأن النجاح الحقيقي يبدأ بروح العائلة وليس بالعمل الفردي.',
+      emoji: '🤝',
     },
     {
-      icon: 'video-outline',
-      iconLibrary: 'MaterialCommunityIcons',
-      title: 'الفيديوهات التعليمية',
-      content: 'شاهد فيديوهات شرح مفصلة عن الوكالة وكيفية العمل فيها.'
+      icon: 'star',
+      iconLib: 'MaterialIcons',
+      title: 'لماذا هذا التطبيق مختلف؟',
+      content: 'لأنه مخصّص لأعضاء الوكالة فقط،\nيعتمد على التجربة الواقعية،\nويقدّم محتوى موجّهاً يساعدك على التقدّم بثبات ووضوح.',
+      emoji: '⭐',
     },
     {
-      icon: 'cog',
-      iconLibrary: 'MaterialCommunityIcons',
-      title: 'الإعدادات',
-      content: 'من أيقونة الإعدادات في الزاوية اليمنى يمكنك:\n• تغيير المظهر (داكن/فاتح)\n• الوصول لمعلومات التواصل\n• معلومات التطبيق'
+      icon: 'crown',
+      iconLib: 'MaterialCommunityIcons',
+      title: 'أنت هنا لأنك اخترت التميّز',
+      content: 'وجودك في هذا التطبيق يعني أنك اخترت التطوّر والالتزام.\nهذا الدليل خُلق ليكون مرجعك،\nويرافقك في رحلتك نحو النجاح على منصة كواي بثقة واستمرارية 🚀',
+      emoji: '👑',
     },
-    {
-      icon: 'content-copy',
-      iconLibrary: 'MaterialIcons',
-      title: 'نسخ النصوص',
-      content: 'يمكنك نسخ شعارات العائلة والروابط المهمة بضغطة واحدة من داخل التطبيق.'
-    },
-    {
-      icon: 'help-circle-outline',
-      iconLibrary: 'MaterialCommunityIcons',
-      title: 'هل تحتاج مساعدة؟',
-      content: 'للحصول على المساعدة، تواصل مع:\n• الوكيل عزت\n• المطور تيسلا\nستجد روابطهم في الإعدادات.'
-    }
   ];
 
   const styles = createStyles(colors);
@@ -75,50 +71,64 @@ export default function AppGuidePage() {
       </View>
 
       <ScrollView style={styles.content} contentContainerStyle={styles.contentContainer}>
+        {/* Motivational Message */}
+        <View style={styles.motivationalCard}>
+          <MaterialCommunityIcons name="fire" size={32} color={colors.warning} />
+          <Text style={styles.motivationalText}>{motivationalMessage}</Text>
+        </View>
+
+        {/* Welcome Section */}
         <View style={styles.welcomeCard}>
-          <MaterialCommunityIcons name="book-open-page-variant" size={50} color={colors.info} />
-          <Text style={styles.welcomeTitle}>دليل الاستخدام الشامل</Text>
-          <Text style={styles.welcomeText}>
-            تعرف على كيفية استخدام التطبيق والاستفادة من جميع ميزاته
+          <Text style={styles.welcomeEmoji}>🌟</Text>
+          <Text style={styles.welcomeTitle}>مرحباً في دليلك الشامل</Text>
+          <Text style={styles.welcomeDescription}>
+            هذا الدليل يحتوي على كل ما تحتاجه للنجاح في وكالة عزّت التركي
           </Text>
         </View>
 
-        {guideItems.map((item, index) => (
-          <View key={index} style={styles.guideCard}>
-            <View style={styles.guideHeader}>
-              {item.iconLibrary === 'MaterialIcons' ? (
-                <MaterialIcons name={item.icon as any} size={28} color={colors.info} />
+        {/* Sections */}
+        {sections.map((section, index) => (
+          <View key={index} style={styles.sectionCard}>
+            <View style={styles.sectionHeader}>
+              <Text style={styles.sectionEmoji}>{section.emoji}</Text>
+              {section.iconLib === 'MaterialIcons' ? (
+                <MaterialIcons name={section.icon as any} size={28} color={colors.primary} />
               ) : (
-                <MaterialCommunityIcons name={item.icon as any} size={28} color={colors.info} />
+                <MaterialCommunityIcons name={section.icon as any} size={28} color={colors.primary} />
               )}
-              <Text style={styles.guideTitle}>{item.title}</Text>
             </View>
-            <Text style={styles.guideContent}>{item.content}</Text>
+            <Text style={styles.sectionTitle}>{section.title}</Text>
+            <Text style={styles.sectionContent}>{section.content}</Text>
           </View>
         ))}
 
-        {/* Tips Section */}
+        {/* Quick Tips */}
         <View style={styles.tipsCard}>
           <View style={styles.tipsHeader}>
             <MaterialIcons name="lightbulb" size={24} color={colors.warning} />
-            <Text style={styles.tipsTitle}>نصائح مهمة</Text>
+            <Text style={styles.tipsTitle}>نصائح سريعة للبداية</Text>
           </View>
-          <View style={styles.tipItem}>
-            <Text style={styles.tipBullet}>•</Text>
-            <Text style={styles.tipText}>اقرأ جميع القوانين بعناية قبل البدء</Text>
-          </View>
-          <View style={styles.tipItem}>
-            <Text style={styles.tipBullet}>•</Text>
-            <Text style={styles.tipText}>احفظ روابط التواصل المهمة</Text>
-          </View>
-          <View style={styles.tipItem}>
-            <Text style={styles.tipBullet}>•</Text>
-            <Text style={styles.tipText}>شاهد الفيديوهات التعليمية بانتظام</Text>
-          </View>
-          <View style={styles.tipItem}>
-            <Text style={styles.tipBullet}>•</Text>
-            <Text style={styles.tipText}>استخدم الوضع الذي يناسبك (داكن/فاتح)</Text>
-          </View>
+          {[
+            'اقرأ جميع القوانين بعناية',
+            'تواصل مع الوكيل عبر الواتساب',
+            'شاهد الفيديوهات التعليمية بانتظام',
+            'كن نشطاً وملتزماً بالتارجت',
+            'استفد من دعم العائلة',
+          ].map((tip, index) => (
+            <View key={index} style={styles.tipItem}>
+              <MaterialIcons name="check-circle" size={20} color={colors.success} />
+              <Text style={styles.tipText}>{tip}</Text>
+            </View>
+          ))}
+        </View>
+
+        {/* Call to Action */}
+        <View style={styles.ctaCard}>
+          <MaterialCommunityIcons name="rocket-launch" size={48} color={colors.primary} />
+          <Text style={styles.ctaTitle}>ابدأ رحلتك الآن!</Text>
+          <Text style={styles.ctaDescription}>
+            استخدم القائمة الرئيسية للتنقل بين الأقسام المختلفة
+          </Text>
         </View>
       </ScrollView>
     </View>
@@ -153,89 +163,129 @@ const createStyles = (colors: any) => StyleSheet.create({
     flex: 1,
   },
   contentContainer: {
-    padding: 15,
+    padding: 16,
+  },
+  motivationalCard: {
+    backgroundColor: colors.warning + '20',
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: 16,
+    borderRadius: 12,
+    marginBottom: 16,
+    borderWidth: 1,
+    borderColor: colors.warning + '30',
+  },
+  motivationalText: {
+    flex: 1,
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: colors.text,
+    marginRight: 12,
+    textAlign: 'right',
   },
   welcomeCard: {
     backgroundColor: colors.card,
-    borderRadius: 15,
-    padding: 20,
+    padding: 24,
+    borderRadius: 16,
     alignItems: 'center',
     marginBottom: 20,
   },
+  welcomeEmoji: {
+    fontSize: 48,
+    marginBottom: 12,
+  },
   welcomeTitle: {
-    fontSize: 20,
+    fontSize: 22,
     fontWeight: 'bold',
     color: colors.text,
-    marginTop: 12,
     marginBottom: 8,
   },
-  welcomeText: {
+  welcomeDescription: {
     fontSize: 14,
     color: colors.textSecondary,
     textAlign: 'center',
     lineHeight: 20,
   },
-  guideCard: {
+  sectionCard: {
     backgroundColor: colors.card,
+    padding: 20,
     borderRadius: 12,
-    padding: 16,
-    marginBottom: 12,
+    marginBottom: 16,
   },
-  guideHeader: {
+  sectionHeader: {
     flexDirection: 'row',
     alignItems: 'center',
     marginBottom: 12,
   },
-  guideTitle: {
-    fontSize: 17,
+  sectionEmoji: {
+    fontSize: 28,
+    marginLeft: 12,
+  },
+  sectionTitle: {
+    fontSize: 18,
     fontWeight: 'bold',
     color: colors.text,
-    marginLeft: 12,
-    flex: 1,
+    marginBottom: 12,
     textAlign: 'right',
   },
-  guideContent: {
+  sectionContent: {
     fontSize: 15,
     color: colors.textSecondary,
-    lineHeight: 22,
+    lineHeight: 24,
     textAlign: 'right',
   },
   tipsCard: {
-    backgroundColor: colors.warning + '15',
-    borderRadius: 12,
+    backgroundColor: colors.success + '20',
     padding: 16,
-    marginTop: 8,
-    marginBottom: 20,
+    borderRadius: 12,
+    marginBottom: 16,
     borderWidth: 1,
-    borderColor: colors.warning + '30',
+    borderColor: colors.success + '30',
   },
   tipsHeader: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 12,
+    marginBottom: 16,
   },
   tipsTitle: {
     fontSize: 17,
     fontWeight: 'bold',
     color: colors.text,
-    marginLeft: 8,
+    marginRight: 8,
+    flex: 1,
+    textAlign: 'right',
   },
   tipItem: {
     flexDirection: 'row',
-    alignItems: 'flex-start',
-    marginBottom: 8,
-  },
-  tipBullet: {
-    fontSize: 16,
-    color: colors.warning,
-    marginRight: 8,
-    marginTop: 2,
+    alignItems: 'center',
+    marginBottom: 10,
   },
   tipText: {
     flex: 1,
     fontSize: 15,
     color: colors.text,
-    lineHeight: 22,
+    marginRight: 10,
     textAlign: 'right',
+  },
+  ctaCard: {
+    backgroundColor: colors.primary + '15',
+    padding: 32,
+    borderRadius: 16,
+    alignItems: 'center',
+    marginBottom: 32,
+    borderWidth: 2,
+    borderColor: colors.primary + '30',
+  },
+  ctaTitle: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: colors.text,
+    marginTop: 16,
+    marginBottom: 8,
+  },
+  ctaDescription: {
+    fontSize: 14,
+    color: colors.textSecondary,
+    textAlign: 'center',
   },
 });
