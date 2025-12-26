@@ -144,6 +144,53 @@ export default function SettingsPage() {
           </TouchableOpacity>
         </View>
 
+        {/* Share App Link */}
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>مشاركة التطبيق</Text>
+          <TouchableOpacity 
+            style={styles.shareCard}
+            onPress={async () => {
+              const appUrl = 'https://kwai-family.preview.emergentagent.com';
+              Alert.alert(
+                'مشاركة التطبيق',
+                'اختر الإجراء',
+                [
+                  {
+                    text: 'نسخ الرابط',
+                    onPress: async () => {
+                      const Clipboard = await import('expo-clipboard');
+                      await Clipboard.setStringAsync(appUrl);
+                      Alert.alert('تم النسخ!', 'تم نسخ رابط التطبيق بنجاح');
+                    },
+                  },
+                  {
+                    text: 'مشاركة',
+                    onPress: () => {
+                      const { Share } = require('react-native');
+                      Share.share({
+                        message: `📱 تطبيق وكالة عزّت التركي\n\n🔗 حمّل التطبيق الآن:\n${appUrl}\n\n🏆 وكالة عزّت التركي © 2025`,
+                      });
+                    },
+                  },
+                  {
+                    text: 'إلغاء',
+                    style: 'cancel',
+                  },
+                ]
+              );
+            }}
+          >
+            <View style={[styles.iconContainer, { backgroundColor: colors.info + '20' }]}>
+              <MaterialIcons name="share" size={24} color={colors.info} />
+            </View>
+            <View style={styles.supportInfo}>
+              <Text style={styles.supportLabel}>شارك التطبيق مع الأعضاء</Text>
+              <Text style={styles.appLink} numberOfLines={1}>kwai-family.preview.emergentagent.com</Text>
+            </View>
+            <MaterialIcons name="arrow-forward-ios" size={18} color={colors.textSecondary} />
+          </TouchableOpacity>
+        </View>
+
         {/* App Version */}
         <View style={styles.versionContainer}>
           <Text style={styles.versionText}>تطبيق وكالة عزت</Text>
