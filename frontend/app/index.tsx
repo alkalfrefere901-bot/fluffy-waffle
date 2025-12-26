@@ -184,6 +184,7 @@ const createStyles = (colors: any) => StyleSheet.create({
   },
   menuContainer: {
     padding: 16,
+    paddingBottom: 8,
   },
   menuCard: {
     backgroundColor: '#2D2D2D',
@@ -210,5 +211,49 @@ const createStyles = (colors: any) => StyleSheet.create({
     fontWeight: 'bold',
     color: '#FFF',
     textAlign: 'right',
+  },
+  contactSection: {
+    marginHorizontal: 16,
+    marginTop: 8,
+    backgroundColor: '#252525',
+    borderRadius: 16,
+    padding: 20,
+    borderWidth: 1,
+    borderColor: '#3D3D3D',
+  },
+  contactHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 20,
+  },
+  contactTitle: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#FFA500',
+    marginRight: 10,
+  },
+  whatsappButton: {
+    backgroundColor: '#25D366',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 16,
+    borderRadius: 12,
+    marginBottom: 12,
+  },
+  kwaiButton: {
+    backgroundColor: '#FF5722',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 16,
+    borderRadius: 12,
+  },
+  contactButtonText: {
+    color: '#FFF',
+    fontSize: 17,
+    fontWeight: 'bold',
+    marginLeft: 12,
   },
 });
