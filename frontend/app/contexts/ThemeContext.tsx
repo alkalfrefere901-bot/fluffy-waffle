@@ -26,7 +26,7 @@ interface ThemeContextType {
 const lightColors = {
   background: '#F5F5F5',
   surface: '#FFFFFF',
-  primary: '#4A148C',
+  primary: '#E64A19',
   text: '#000000',
   textSecondary: '#666666',
   border: '#E0E0E0',
@@ -40,7 +40,7 @@ const lightColors = {
 const darkColors = {
   background: '#121212',
   surface: '#1E1E1E',
-  primary: '#4A148C',
+  primary: '#E64A19',
   text: '#FFFFFF',
   textSecondary: '#BDBDBD',
   border: '#424242',
