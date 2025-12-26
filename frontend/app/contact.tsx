@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Platform, Linking } from 'react-native';
 import { useRouter } from 'expo-router';
-import { MaterialIcons, FontAwesome5 } from '@expo/vector-icons';
+import { MaterialIcons, FontAwesome5, MaterialCommunityIcons } from '@expo/vector-icons';
 import { StatusBar } from 'expo-status-bar';
 import { useTheme } from './contexts/ThemeContext';
 
@@ -10,13 +10,11 @@ export default function ContactScreen() {
   const { colors, isDark } = useTheme();
 
   const openWhatsApp = () => {
-    // Replace with actual WhatsApp number
-    Linking.openURL('https://wa.me/1234567890');
+    Linking.openURL('https://wa.me/201008072230');
   };
 
-  const openKwaiProfile = () => {
-    // Replace with actual Kwai profile link
-    Linking.openURL('https://www.kwai.com/@ezzat_agency');
+  const openKwai = () => {
+    Linking.openURL('https://k.kwai.com/u/@Ezzat-El-Turkey/1C13tdZQ');
   };
 
   return (
@@ -33,68 +31,56 @@ export default function ContactScreen() {
 
       <ScrollView style={styles.content} contentContainerStyle={styles.contentContainer}>
         
-        {/* Main Title */}
+        {/* Title Section */}
         <View style={styles.titleSection}>
-          <MaterialIcons name="headset-mic" size={60} color="#2196F3" />
+          <MaterialIcons name="headset-mic" size={70} color="#2196F3" />
           <Text style={styles.mainTitle}>نحن هنا لمساعدتك</Text>
           <Text style={styles.subtitle}>تواصل معنا في أي وقت</Text>
         </View>
 
-        {/* WhatsApp Contact */}
-        <TouchableOpacity style={styles.contactCard} onPress={openWhatsApp}>
-          <View style={[styles.iconContainer, { backgroundColor: '#25D366' }]}>
-            <FontAwesome5 name="whatsapp" size={30} color="#FFF" />
-          </View>
-          <View style={styles.contactInfo}>
-            <Text style={styles.contactTitle}>واتساب</Text>
-            <Text style={styles.contactDescription}>تواصل معنا مباشرة عبر الواتساب</Text>
-          </View>
-          <MaterialIcons name="chevron-left" size={24} color="#666" />
-        </TouchableOpacity>
+        {/* Contact Buttons */}
+        <View style={styles.buttonsContainer}>
+          
+          {/* WhatsApp Button */}
+          <TouchableOpacity 
+            style={styles.whatsappButton}
+            onPress={openWhatsApp}
+            activeOpacity={0.8}
+          >
+            <View style={styles.buttonIconContainer}>
+              <FontAwesome5 name="whatsapp" size={32} color="#FFF" />
+            </View>
+            <View style={styles.buttonTextContainer}>
+              <Text style={styles.buttonTitle}>التواصل على الواتس</Text>
+              <Text style={styles.buttonSubtitle}>رد سريع ومباشر</Text>
+            </View>
+            <MaterialIcons name="chevron-left" size={28} color="#FFF" />
+          </TouchableOpacity>
 
-        {/* Kwai Profile */}
-        <TouchableOpacity style={styles.contactCard} onPress={openKwaiProfile}>
-          <View style={[styles.iconContainer, { backgroundColor: '#FF6B35' }]}>
-            <Text style={styles.kwaiIcon}>K</Text>
-          </View>
-          <View style={styles.contactInfo}>
-            <Text style={styles.contactTitle}>حساب كواي</Text>
-            <Text style={styles.contactDescription}>تابعنا على كواي للمزيد من المحتوى</Text>
-          </View>
-          <MaterialIcons name="chevron-left" size={24} color="#666" />
-        </TouchableOpacity>
+          {/* Kwai Button */}
+          <TouchableOpacity 
+            style={styles.kwaiButton}
+            onPress={openKwai}
+            activeOpacity={0.8}
+          >
+            <View style={styles.buttonIconContainer}>
+              <MaterialCommunityIcons name="star-circle" size={32} color="#FFF" />
+            </View>
+            <View style={styles.buttonTextContainer}>
+              <Text style={styles.buttonTitle}>التواصل على كواي</Text>
+              <Text style={styles.buttonSubtitle}>تابعنا على كواي</Text>
+            </View>
+            <MaterialIcons name="chevron-left" size={28} color="#FFF" />
+          </TouchableOpacity>
 
-        {/* Info Section */}
-        <View style={styles.infoSection}>
-          <Text style={styles.infoTitle}>ساعات العمل</Text>
-          <Text style={styles.infoText}>نحن متاحون على مدار الساعة</Text>
-          <Text style={styles.infoText}>سيتم الرد على استفساراتكم في أقرب وقت</Text>
         </View>
 
-        {/* FAQ Section */}
-        <View style={styles.faqSection}>
-          <Text style={styles.faqTitle}>الأسئلة الشائعة</Text>
-          
-          <View style={styles.faqItem}>
-            <Text style={styles.faqQuestion}>كيف أنضم للوكالة؟</Text>
-            <Text style={styles.faqAnswer}>
-              اختر نوع البث (صوتي أو مرئي) من الصفحة الرئيسية واتبع التعليمات
-            </Text>
-          </View>
-
-          <View style={styles.faqItem}>
-            <Text style={styles.faqQuestion}>كم يستغرق قبول الطلب؟</Text>
-            <Text style={styles.faqAnswer}>
-              عادة يتم الرد خلال 48 ساعة من تقديم الطلب
-            </Text>
-          </View>
-
-          <View style={styles.faqItem}>
-            <Text style={styles.faqQuestion}>هل البث الصوتي يحتاج فيديو تعريفي؟</Text>
-            <Text style={styles.faqAnswer}>
-              لا، البث الصوتي لا يحتاج فيديو تعريفي
-            </Text>
-          </View>
+        {/* Info Card */}
+        <View style={styles.infoCard}>
+          <MaterialIcons name="info-outline" size={24} color="#FFA500" />
+          <Text style={styles.infoText}>
+            سيتم الرد على استفساراتكم في أقرب وقت ممكن
+          </Text>
         </View>
 
       </ScrollView>
@@ -136,8 +122,7 @@ const styles = StyleSheet.create({
   },
   titleSection: {
     alignItems: 'center',
-    marginBottom: 30,
-    paddingVertical: 20,
+    marginVertical: 30,
   },
   mainTitle: {
     fontSize: 24,
@@ -152,91 +137,64 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginTop: 8,
   },
-  contactCard: {
-    backgroundColor: '#2D2D2D',
-    borderRadius: 12,
-    padding: 16,
-    marginBottom: 12,
+  buttonsContainer: {
+    marginTop: 20,
+  },
+  whatsappButton: {
+    backgroundColor: '#25D366',
     flexDirection: 'row',
     alignItems: 'center',
+    padding: 20,
+    borderRadius: 16,
+    marginBottom: 16,
   },
-  iconContainer: {
+  kwaiButton: {
+    backgroundColor: '#FF5722',
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: 20,
+    borderRadius: 16,
+  },
+  buttonIconContainer: {
     width: 56,
     height: 56,
     borderRadius: 28,
+    backgroundColor: 'rgba(255,255,255,0.2)',
     alignItems: 'center',
     justifyContent: 'center',
   },
-  kwaiIcon: {
-    fontSize: 28,
-    fontWeight: 'bold',
-    color: '#FFF',
-  },
-  contactInfo: {
+  buttonTextContainer: {
     flex: 1,
     marginHorizontal: 16,
   },
-  contactTitle: {
+  buttonTitle: {
     fontSize: 18,
     fontWeight: 'bold',
     color: '#FFF',
     textAlign: 'right',
   },
-  contactDescription: {
+  buttonSubtitle: {
     fontSize: 14,
-    color: '#AAA',
+    color: 'rgba(255,255,255,0.8)',
     textAlign: 'right',
     marginTop: 4,
   },
-  infoSection: {
+  infoCard: {
     backgroundColor: '#2D2D2D',
-    borderRadius: 12,
-    padding: 16,
-    marginTop: 20,
+    flexDirection: 'row',
     alignItems: 'center',
-  },
-  infoTitle: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: '#FFA500',
-    marginBottom: 12,
+    padding: 16,
+    borderRadius: 12,
+    marginTop: 30,
+    borderLeftWidth: 4,
+    borderLeftColor: '#FFA500',
   },
   infoText: {
+    flex: 1,
     fontSize: 14,
     color: '#FFF',
-    textAlign: 'center',
-    marginBottom: 4,
-  },
-  faqSection: {
-    backgroundColor: '#2D2D2D',
-    borderRadius: 12,
-    padding: 16,
-    marginTop: 16,
-  },
-  faqTitle: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: '#FFA500',
-    textAlign: 'center',
-    marginBottom: 16,
-  },
-  faqItem: {
-    marginBottom: 16,
-    paddingBottom: 16,
-    borderBottomWidth: 1,
-    borderBottomColor: '#444',
-  },
-  faqQuestion: {
-    fontSize: 15,
-    fontWeight: 'bold',
-    color: '#FFF',
     textAlign: 'right',
-    marginBottom: 8,
-  },
-  faqAnswer: {
-    fontSize: 14,
-    color: '#AAA',
-    textAlign: 'right',
+    marginRight: 12,
     lineHeight: 22,
   },
 });
