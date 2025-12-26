@@ -3,8 +3,8 @@ import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Platform } from '
 import { useRouter } from 'expo-router';
 import { MaterialIcons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { StatusBar } from 'expo-status-bar';
-import { useTheme } from '../contexts/ThemeContext';
-import { useApp } from '../contexts/AppContext';
+import { useTheme } from './contexts/ThemeContext';
+import { useApp } from './contexts/AppContext';
 
 export default function AppGuidePage() {
   const router = useRouter();
