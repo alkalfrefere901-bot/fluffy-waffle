@@ -85,6 +85,15 @@ export default function HomeScreen() {
           ))}
         </View>
 
+        {/* Agency Logo */}
+        <View style={styles.logoContainer}>
+          <Image
+            source={{ uri: 'https://customer-assets.emergentagent.com/job_kwai-family/artifacts/53tlynet_Screenshot_%D9%A2%D9%A0%D9%A2%D9%A5%D9%A1%D9%A2%D9%A2%D9%A6-%D9%A1%D9%A8%D9%A2%D9%A1%D9%A4%D9%A8.png' }}
+            style={styles.logoImage}
+            resizeMode="contain"
+          />
+        </View>
+
         {/* Footer Logo */}
         <View style={styles.footer}>
           <MaterialIcons name="shield" size={50} color={colors.textSecondary} style={styles.footerIcon} />
