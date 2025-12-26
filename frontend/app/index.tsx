@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Platform, Image } from 'react-native';
 import { useRouter } from 'expo-router';
-import { MaterialIcons, MaterialCommunityIcons } from '@expo/vector-icons';
+import { MaterialIcons, MaterialCommunityIcons, FontAwesome5 } from '@expo/vector-icons';
 import { StatusBar } from 'expo-status-bar';
 import { useTheme } from './contexts/ThemeContext';
 
@@ -11,32 +11,39 @@ export default function HomeScreen() {
 
   const menuItems = [
     {
-      title: 'قوانين الوكالة الصارمة',
+      title: 'مذيعين البث الصوتي',
+      icon: 'microphone-alt',
+      iconLibrary: 'FontAwesome5',
+      color: '#FF6B35',
+      route: '/audio-broadcast'
+    },
+    {
+      title: 'مذيعين البث المرئي',
+      icon: 'video',
+      iconLibrary: 'FontAwesome5',
+      color: '#E91E63',
+      route: '/video-broadcast'
+    },
+    {
+      title: 'قوانين ومميزات الوكالة',
       icon: 'gavel',
       iconLibrary: 'MaterialIcons',
-      color: '#EF5350',
+      color: '#4CAF50',
       route: '/agency-rules'
     },
     {
-      title: 'دستور وقوانين العائلة',
-      icon: 'account-group',
-      iconLibrary: 'MaterialCommunityIcons',
-      color: '#42A5F5',
-      route: '/family-rules'
-    },
-    {
       title: 'فيديوهات لكامل الشرح عن الوكالة',
-      icon: 'movie-creation',
-      iconLibrary: 'MaterialIcons',
-      color: '#AB47BC',
+      icon: 'play-circle',
+      iconLibrary: 'FontAwesome5',
+      color: '#9C27B0',
       route: '/videos'
     },
     {
-      title: 'دليل التطبيق',
-      icon: 'book-open-variant',
-      iconLibrary: 'MaterialCommunityIcons',
-      color: '#26A69A',
-      route: '/app-guide'
+      title: 'تواصل معنا',
+      icon: 'headset',
+      iconLibrary: 'MaterialIcons',
+      color: '#2196F3',
+      route: '/contact'
     }
   ];
 
@@ -46,32 +53,24 @@ export default function HomeScreen() {
     <View style={styles.container}>
       <StatusBar style={isDark ? 'light' : 'dark'} />
       
-      {/* Header with Logo */}
+      {/* Header Banner with Logo */}
       <View style={styles.header}>
         <TouchableOpacity onPress={() => router.push('/settings')} style={styles.settingsButton}>
-          <MaterialIcons name="settings" size={28} color="#FFF" />
+          <MaterialIcons name="settings" size={24} color="#000" />
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>تطبيق وكالة عزت</Text>
-        {/* Agency Logo - Under Title */}
-        <View style={styles.headerLogoContainer}>
-          <Image
-            source={{ uri: 'https://customer-assets.emergentagent.com/job_kwai-family/artifacts/53tlynet_Screenshot_%D9%A2%D9%A0%D9%A2%D9%A5%D9%A1%D9%A2%D9%A2%D9%A6-%D9%A1%D9%A8%D9%A2%D9%A1%D9%A4%D9%A8.png' }}
-            style={styles.headerLogo}
-            resizeMode="contain"
-          />
-        </View>
+        
+        {/* Small Logo */}
+        <Image
+          source={{ uri: 'https://customer-assets.emergentagent.com/job_kwai-family/artifacts/53tlynet_Screenshot_%D9%A2%D9%A0%D9%A2%D9%A5%D9%A1%D9%A2%D9%A2%D9%A6-%D9%A1%D9%A8%D9%A2%D9%A1%D9%A4%D9%A8.png' }}
+          style={styles.headerLogo}
+          resizeMode="contain"
+        />
+        
+        <Text style={styles.headerTitle}>اهلا بكم</Text>
+        <Text style={styles.headerSubtitle}>في دليل مذيعين Kwai</Text>
       </View>
 
       <ScrollView style={styles.content} contentContainerStyle={styles.contentContainer}>
-
-        {/* Welcome Banner */}
-        <View style={styles.banner}>
-          <MaterialCommunityIcons name="party-popper" size={20} color="#000" style={styles.bannerIcon} />
-          <Text style={styles.bannerText}>
-            مبروك دخول الأعضاء الجدد إلى وكالة عزت.. أهلاً بكم في العائلة!
-          </Text>
-        </View>
-
         {/* Menu Cards */}
         <View style={styles.menuContainer}>
           {menuItems.map((item, index) => (
@@ -82,22 +81,11 @@ export default function HomeScreen() {
               activeOpacity={0.7}
             >
               <View style={styles.menuCardContent}>
-                {item.iconLibrary === 'MaterialIcons' ? (
-                  <MaterialIcons name={item.icon as any} size={40} color={item.color} />
-                ) : (
-                  <MaterialCommunityIcons name={item.icon as any} size={40} color={item.color} />
-                )}
                 <Text style={styles.menuCardTitle}>{item.title}</Text>
-                <MaterialIcons name="arrow-forward-ios" size={18} color={colors.textSecondary} />
+                <MaterialIcons name="chevron-left" size={24} color={colors.textSecondary} />
               </View>
             </TouchableOpacity>
           ))}
-        </View>
-
-        {/* Footer Logo */}
-        <View style={styles.footer}>
-          <MaterialIcons name="shield" size={50} color={colors.textSecondary} style={styles.footerIcon} />
-          <Text style={styles.footerText}>تطبيق وكالة عزت</Text>
         </View>
       </ScrollView>
     </View>
