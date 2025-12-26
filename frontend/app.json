@@ -15,7 +15,7 @@
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
-        "backgroundColor": "#4A148C"
+        "backgroundColor": "#E64A19"
       },
       "package": "com.ezzat.agency",
       "edgeToEdgeEnabled": true
