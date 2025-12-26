@@ -46,23 +46,23 @@ export default function HomeScreen() {
     <View style={styles.container}>
       <StatusBar style={isDark ? 'light' : 'dark'} />
       
-      {/* Header */}
+      {/* Header with Logo */}
       <View style={styles.header}>
-        <Text style={styles.headerTitle}>تطبيق وكالة عزت</Text>
         <TouchableOpacity onPress={() => router.push('/settings')} style={styles.settingsButton}>
           <MaterialIcons name="settings" size={28} color="#FFF" />
         </TouchableOpacity>
-      </View>
-
-      <ScrollView style={styles.content} contentContainerStyle={styles.contentContainer}>
-        {/* Agency Logo - Moved to top */}
-        <View style={styles.logoContainer}>
+        <Text style={styles.headerTitle}>تطبيق وكالة عزت</Text>
+        {/* Agency Logo - Under Title */}
+        <View style={styles.headerLogoContainer}>
           <Image
             source={{ uri: 'https://customer-assets.emergentagent.com/job_kwai-family/artifacts/53tlynet_Screenshot_%D9%A2%D9%A0%D9%A2%D9%A5%D9%A1%D9%A2%D9%A2%D9%A6-%D9%A1%D9%A8%D9%A2%D9%A1%D9%A4%D9%A8.png' }}
-            style={styles.logoImage}
+            style={styles.headerLogo}
             resizeMode="contain"
           />
         </View>
+      </View>
+
+      <ScrollView style={styles.content} contentContainerStyle={styles.contentContainer}>
 
         {/* Welcome Banner */}
         <View style={styles.banner}>
