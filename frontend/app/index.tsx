@@ -4,10 +4,12 @@ import { useRouter } from 'expo-router';
 import { MaterialIcons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { StatusBar } from 'expo-status-bar';
 import { useTheme } from './contexts/ThemeContext';
+import { useApp } from './contexts/AppContext';
 
 export default function HomeScreen() {
   const router = useRouter();
   const { colors, isDark } = useTheme();
+  const { motivationalMessage } = useApp();
 
   const menuItems = [
     {
@@ -62,6 +64,14 @@ export default function HomeScreen() {
             مبروك دخول الأعضاء الجدد إلى وكالة عزت.. أهلاً بكم في العائلة!
           </Text>
         </View>
+
+        {/* Daily Motivational Message */}
+        {motivationalMessage && (
+          <TouchableOpacity style={styles.motivationalCard}>
+            <MaterialCommunityIcons name="fire" size={24} color="#FFA726" />
+            <Text style={styles.motivationalText}>{motivationalMessage}</Text>
+          </TouchableOpacity>
+        )}
 
         {/* Menu Cards */}
         <View style={styles.menuContainer}>
@@ -142,6 +152,25 @@ const createStyles = (colors: any) => StyleSheet.create({
     fontWeight: 'bold',
     textAlign: 'center',
     flex: 1,
+  },
+  motivationalCard: {
+    backgroundColor: colors.warning + '20',
+    marginHorizontal: 20,
+    marginTop: 16,
+    padding: 16,
+    borderRadius: 12,
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: colors.warning + '30',
+  },
+  motivationalText: {
+    flex: 1,
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: colors.text,
+    marginRight: 12,
+    textAlign: 'right',
   },
   menuContainer: {
     padding: 20,
