@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Platform, Image } from 'react-native';
 import { useRouter } from 'expo-router';
-import { MaterialIcons, MaterialCommunityIcons, FontAwesome5 } from '@expo/vector-icons';
+import { MaterialIcons, MaterialCommunityIcons, FontAwesome5, Ionicons } from '@expo/vector-icons';
 import { StatusBar } from 'expo-status-bar';
 import { useTheme } from './contexts/ThemeContext';
 
@@ -12,15 +12,15 @@ export default function HomeScreen() {
   const menuItems = [
     {
       title: 'مذيعين البث الصوتي',
-      icon: 'microphone-alt',
+      icon: 'microphone',
       iconLibrary: 'FontAwesome5',
       color: '#FF6B35',
       route: '/audio-broadcast'
     },
     {
       title: 'مذيعين البث المرئي',
-      icon: 'video',
-      iconLibrary: 'FontAwesome5',
+      icon: 'videocam',
+      iconLibrary: 'Ionicons',
       color: '#E91E63',
       route: '/video-broadcast'
     },
@@ -46,6 +46,20 @@ export default function HomeScreen() {
       route: '/contact'
     }
   ];
+
+  const renderIcon = (item: any) => {
+    const iconSize = 28;
+    switch (item.iconLibrary) {
+      case 'FontAwesome5':
+        return <FontAwesome5 name={item.icon} size={iconSize} color={item.color} />;
+      case 'Ionicons':
+        return <Ionicons name={item.icon} size={iconSize} color={item.color} />;
+      case 'MaterialCommunityIcons':
+        return <MaterialCommunityIcons name={item.icon} size={iconSize} color={item.color} />;
+      default:
+        return <MaterialIcons name={item.icon} size={iconSize} color={item.color} />;
+    }
+  };
 
   const styles = createStyles(colors);
 
@@ -81,8 +95,11 @@ export default function HomeScreen() {
               activeOpacity={0.7}
             >
               <View style={styles.menuCardContent}>
+                <View style={styles.iconContainer}>
+                  {renderIcon(item)}
+                </View>
                 <Text style={styles.menuCardTitle}>{item.title}</Text>
-                <MaterialIcons name="chevron-left" size={24} color={colors.textSecondary} />
+                <MaterialIcons name="chevron-left" size={24} color="#666" />
               </View>
             </TouchableOpacity>
           ))}
