@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Platform, Linking, Alert } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Platform, Linking, Alert, Image } from 'react-native';
 import { useRouter } from 'expo-router';
 import { MaterialIcons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { StatusBar } from 'expo-status-bar';
@@ -15,78 +15,46 @@ export default function VideosPage() {
       title: 'فيديو شرح البث الصوتي - الجزء الأول',
       description: 'شرح طريقة العمل كاملة صوت وصورة',
       url: 'https://k.kwai.com/p/HANPrCsi',
-      icon: 'play-circle',
+      image: 'https://customer-assets.emergentagent.com/job_agency-reborn-1/artifacts/zdmr2u4g_Screenshot_%D9%A2%D9%A0%D9%A2%D9%A5%D9%A1%D9%A2%D9%A2%D9%A6-%D9%A2%D9%A0%D9%A0%D9%A2%D9%A1%D9%A4.jpg',
       color: '#EF5350',
-      duration: 'الجزء 1️⃣',
+      duration: 'الجزء الأول 1️⃣',
     },
     {
       id: 2,
       title: 'فيديو شرح البث الصوتي - الجزء الثاني',
       description: 'تكملة شرح طريقة العمل بالتفصيل',
       url: 'https://k.kwai.com/p/R3Cr6dKG',
-      icon: 'play-circle',
+      image: 'https://customer-assets.emergentagent.com/job_agency-reborn-1/artifacts/42n7cnq0_Screenshot_%D9%A2%D9%A0%D9%A2%D9%A5%D9%A1%D9%A2%D9%A2%D9%A6-%D9%A2%D9%A0%D9%A0%D9%A2%D9%A2%D9%A3.jpg',
       color: '#AB47BC',
-      duration: 'الجزء 2️⃣',
+      duration: 'الجزء الثاني 2️⃣',
     },
   ];
 
   const handleVideoPress = (video: any) => {
-    Alert.alert(
-      video.title,
-      'اختر الإجراء',
-      [
-        {
-          text: 'فتح الفيديو',
-          onPress: () => {
-            Linking.openURL(video.url).catch(() => {
-              Alert.alert('خطأ', 'لا يمكن فتح الرابط');
-            });
-          },
-        },
-        {
-          text: 'نسخ الرابط',
-          onPress: async () => {
-            // Note: expo-clipboard is already installed
-            const Clipboard = await import('expo-clipboard');
-            await Clipboard.setStringAsync(video.url);
-            Alert.alert('تم النسخ!', 'تم نسخ رابط الفيديو');
-          },
-        },
-        {
-          text: 'إلغاء',
-          style: 'cancel',
-        },
-      ]
-    );
+    Linking.openURL(video.url).catch(() => {
+      Alert.alert('خطأ', 'لا يمكن فتح الرابط');
+    });
   };
 
   const styles = createStyles(colors);
 
   return (
     <View style={styles.container}>
-      <StatusBar style={isDark ? 'light' : 'dark'} />
+      <StatusBar style="light" />
       
       {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity onPress={() => router.back()} style={styles.backButton}>
-          <MaterialIcons name="arrow-back-ios" size={24} color="#FFF" />
+          <MaterialIcons name="arrow-forward" size={28} color="#FFF" />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>فيديوهات لكامل الشرح عن الوكالة</Text>
       </View>
 
       <ScrollView style={styles.content} contentContainerStyle={styles.contentContainer}>
-        {/* Info Banner */}
-        <View style={styles.infoBanner}>
-          <MaterialCommunityIcons name="video-box" size={32} color={colors.primary} />
-          <Text style={styles.infoBannerText}>
-            شاهد الفيديوهات التعليمية لفهم طريقة العمل في الوكالة بالتفصيل
-          </Text>
-        </View>
-
-        {/* Video Section Title */}
+        
+        {/* Section Title */}
         <View style={styles.sectionHeader}>
-          <MaterialIcons name="movie" size={24} color={colors.warning} />
-          <Text style={styles.sectionTitle}>شرح البث الصوتي وطريقة العمل</Text>
+          <Text style={styles.sectionTitle}>📌 فيديو شرح البث الصوتي وطريقة العمل كاملة صوت وصورة</Text>
         </View>
 
         {/* Videos List */}
@@ -97,56 +65,46 @@ export default function VideosPage() {
             onPress={() => handleVideoPress(video)}
             activeOpacity={0.8}
           >
-            <View style={[styles.videoIconContainer, { backgroundColor: video.color + '20' }]}>
-              <MaterialIcons name={video.icon as any} size={48} color={video.color} />
+            {/* Video Thumbnail */}
+            <View style={styles.thumbnailContainer}>
+              <Image 
+                source={{ uri: video.image }} 
+                style={styles.thumbnail}
+                resizeMode="cover"
+              />
+              <View style={styles.playOverlay}>
+                <MaterialIcons name="play-circle-filled" size={50} color="#FFF" />
+              </View>
+              <View style={styles.durationBadge}>
+                <Text style={styles.durationText}>{video.duration}</Text>
+              </View>
             </View>
             
+            {/* Video Info */}
             <View style={styles.videoInfo}>
-              <View style={styles.videoDurationBadge}>
-                <Text style={styles.videoDurationText}>{video.duration}</Text>
-              </View>
               <Text style={styles.videoTitle}>{video.title}</Text>
               <Text style={styles.videoDescription}>{video.description}</Text>
               
-              <View style={styles.videoActions}>
-                <View style={styles.playButton}>
-                  <MaterialIcons name="play-arrow" size={18} color="#FFF" />
-                  <Text style={styles.playButtonText}>مشاهدة الآن</Text>
-                </View>
+              <View style={styles.watchButton}>
+                <MaterialIcons name="play-arrow" size={20} color="#FFF" />
+                <Text style={styles.watchButtonText}>مشاهدة على كواي</Text>
               </View>
             </View>
-
-            <MaterialIcons name="arrow-forward-ios" size={20} color={colors.textSecondary} style={styles.arrowIcon} />
           </TouchableOpacity>
         ))}
 
-        {/* Instructions Card */}
+        {/* Instructions */}
         <View style={styles.instructionsCard}>
-          <View style={styles.instructionsHeader}>
-            <MaterialIcons name="info" size={24} color={colors.info} />
-            <Text style={styles.instructionsTitle}>كيفية المشاهدة</Text>
-          </View>
-          
-          <View style={styles.instructionItem}>
-            <Text style={styles.instructionNumber}>1</Text>
-            <Text style={styles.instructionText}>اضغط على الفيديو الذي تريد مشاهدته</Text>
-          </View>
-          
-          <View style={styles.instructionItem}>
-            <Text style={styles.instructionNumber}>2</Text>
-            <Text style={styles.instructionText}>اختر "فتح الفيديو" للمشاهدة مباشرة</Text>
-          </View>
-          
-          <View style={styles.instructionItem}>
-            <Text style={styles.instructionNumber}>3</Text>
-            <Text style={styles.instructionText}>أو اختر "نسخ الرابط" لمشاركته</Text>
-          </View>
+          <Text style={styles.instructionsTitle}>👇👇👇👇👇👇👇👇</Text>
+          <Text style={styles.instructionsText}>
+            اضغط على الفيديو للمشاهدة مباشرة على كواي
+          </Text>
         </View>
 
         {/* Tips Card */}
         <View style={styles.tipsCard}>
           <View style={styles.tipsHeader}>
-            <MaterialCommunityIcons name="lightbulb-on" size={24} color={colors.warning} />
+            <MaterialCommunityIcons name="lightbulb-on" size={24} color="#FFA500" />
             <Text style={styles.tipsTitle}>نصيحة مهمة</Text>
           </View>
           <Text style={styles.tipsText}>
@@ -154,20 +112,6 @@ export default function VideosPage() {
           </Text>
         </View>
 
-        {/* Contact Card */}
-        <TouchableOpacity 
-          style={styles.contactCard}
-          onPress={() => {
-            Linking.openURL('https://wa.me/201008072230');
-          }}
-        >
-          <MaterialCommunityIcons name="whatsapp" size={28} color="#25D366" />
-          <View style={styles.contactInfo}>
-            <Text style={styles.contactTitle}>هل لديك استفسار؟</Text>
-            <Text style={styles.contactText}>تواصل مع الوكيل عبر الواتساب</Text>
-          </View>
-          <MaterialIcons name="arrow-forward-ios" size={18} color={colors.textSecondary} />
-        </TouchableOpacity>
       </ScrollView>
     </View>
   );
@@ -176,187 +120,137 @@ export default function VideosPage() {
 const createStyles = (colors: any) => StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.background,
+    backgroundColor: '#1A1A1A',
   },
   header: {
-    backgroundColor: colors.primary,
-    paddingTop: Platform.OS === 'ios' ? 60 : 40,
-    paddingBottom: 16,
+    backgroundColor: '#9C27B0',
+    paddingTop: Platform.OS === 'ios' ? 50 : 35,
+    paddingBottom: 15,
     paddingHorizontal: 16,
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'center',
   },
   backButton: {
-    marginRight: 12,
+    position: 'absolute',
+    right: 16,
+    top: Platform.OS === 'ios' ? 50 : 35,
   },
   headerTitle: {
     fontSize: 18,
     fontWeight: 'bold',
     color: '#FFF',
-    flex: 1,
     textAlign: 'center',
-    marginRight: 36,
   },
   content: {
     flex: 1,
   },
   contentContainer: {
     padding: 16,
-  },
-  infoBanner: {
-    backgroundColor: colors.primary + '20',
-    flexDirection: 'row',
-    alignItems: 'center',
-    padding: 16,
-    borderRadius: 12,
-    marginBottom: 24,
-    borderWidth: 1,
-    borderColor: colors.primary + '30',
-  },
-  infoBannerText: {
-    flex: 1,
-    fontSize: 15,
-    color: colors.text,
-    marginRight: 12,
-    textAlign: 'right',
-    lineHeight: 22,
+    paddingBottom: 40,
   },
   sectionHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 16,
+    marginBottom: 20,
   },
   sectionTitle: {
-    fontSize: 18,
+    fontSize: 16,
     fontWeight: 'bold',
-    color: colors.text,
-    marginRight: 8,
-    flex: 1,
+    color: '#FFA500',
     textAlign: 'right',
+    lineHeight: 24,
   },
   videoCard: {
-    backgroundColor: colors.card,
-    borderRadius: 16,
-    padding: 16,
-    marginBottom: 16,
-    flexDirection: 'row',
-    alignItems: 'center',
-    elevation: 3,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-  },
-  videoIconContainer: {
-    width: 80,
-    height: 80,
+    backgroundColor: '#2D2D2D',
     borderRadius: 12,
+    marginBottom: 16,
+    overflow: 'hidden',
+  },
+  thumbnailContainer: {
+    position: 'relative',
+    width: '100%',
+    height: 200,
+  },
+  thumbnail: {
+    width: '100%',
+    height: '100%',
+  },
+  playOverlay: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundColor: 'rgba(0,0,0,0.3)',
     justifyContent: 'center',
     alignItems: 'center',
-    marginRight: 16,
   },
-  videoInfo: {
-    flex: 1,
-  },
-  videoDurationBadge: {
-    backgroundColor: colors.primary,
+  durationBadge: {
+    position: 'absolute',
+    top: 10,
+    right: 10,
+    backgroundColor: '#FF6B35',
     paddingHorizontal: 12,
-    paddingVertical: 4,
-    borderRadius: 12,
-    alignSelf: 'flex-end',
-    marginBottom: 8,
+    paddingVertical: 6,
+    borderRadius: 15,
   },
-  videoDurationText: {
+  durationText: {
     color: '#FFF',
     fontSize: 12,
     fontWeight: 'bold',
   },
+  videoInfo: {
+    padding: 16,
+  },
   videoTitle: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: colors.text,
-    marginBottom: 6,
+    color: '#FFF',
+    marginBottom: 8,
     textAlign: 'right',
   },
   videoDescription: {
-    fontSize: 13,
-    color: colors.textSecondary,
+    fontSize: 14,
+    color: '#AAA',
     marginBottom: 12,
     textAlign: 'right',
   },
-  videoActions: {
-    flexDirection: 'row',
-    justifyContent: 'flex-end',
-  },
-  playButton: {
-    backgroundColor: colors.primary,
+  watchButton: {
+    backgroundColor: '#FF6B35',
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    borderRadius: 20,
+    justifyContent: 'center',
+    padding: 12,
+    borderRadius: 8,
   },
-  playButtonText: {
+  watchButtonText: {
     color: '#FFF',
-    fontSize: 13,
+    fontSize: 15,
     fontWeight: 'bold',
-    marginRight: 4,
-  },
-  arrowIcon: {
     marginLeft: 8,
   },
   instructionsCard: {
-    backgroundColor: colors.info + '15',
+    backgroundColor: '#2D2D2D',
     padding: 16,
     borderRadius: 12,
-    marginTop: 8,
     marginBottom: 16,
-    borderWidth: 1,
-    borderColor: colors.info + '30',
-  },
-  instructionsHeader: {
-    flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 16,
   },
   instructionsTitle: {
-    fontSize: 16,
-    fontWeight: 'bold',
-    color: colors.text,
-    marginRight: 8,
-    flex: 1,
-    textAlign: 'right',
-  },
-  instructionItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 12,
-  },
-  instructionNumber: {
-    backgroundColor: colors.info,
+    fontSize: 18,
     color: '#FFF',
-    width: 28,
-    height: 28,
-    borderRadius: 14,
-    textAlign: 'center',
-    lineHeight: 28,
-    fontSize: 14,
-    fontWeight: 'bold',
-    marginLeft: 12,
+    marginBottom: 8,
   },
-  instructionText: {
-    flex: 1,
+  instructionsText: {
     fontSize: 14,
-    color: colors.text,
-    textAlign: 'right',
+    color: '#FFF',
+    textAlign: 'center',
   },
   tipsCard: {
-    backgroundColor: colors.warning + '15',
+    backgroundColor: '#3D3D1A',
     padding: 16,
     borderRadius: 12,
-    marginBottom: 16,
-    borderWidth: 1,
-    borderColor: colors.warning + '30',
+    borderLeftWidth: 4,
+    borderLeftColor: '#FFA500',
   },
   tipsHeader: {
     flexDirection: 'row',
@@ -366,41 +260,15 @@ const createStyles = (colors: any) => StyleSheet.create({
   tipsTitle: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: colors.text,
+    color: '#FFA500',
     marginRight: 8,
     flex: 1,
     textAlign: 'right',
   },
   tipsText: {
     fontSize: 14,
-    color: colors.text,
+    color: '#FFF',
     lineHeight: 22,
-    textAlign: 'right',
-  },
-  contactCard: {
-    backgroundColor: '#25D366' + '20',
-    flexDirection: 'row',
-    alignItems: 'center',
-    padding: 16,
-    borderRadius: 12,
-    marginBottom: 24,
-    borderWidth: 1,
-    borderColor: '#25D366' + '30',
-  },
-  contactInfo: {
-    flex: 1,
-    marginRight: 12,
-  },
-  contactTitle: {
-    fontSize: 16,
-    fontWeight: 'bold',
-    color: colors.text,
-    marginBottom: 4,
-    textAlign: 'right',
-  },
-  contactText: {
-    fontSize: 13,
-    color: colors.textSecondary,
     textAlign: 'right',
   },
 });
