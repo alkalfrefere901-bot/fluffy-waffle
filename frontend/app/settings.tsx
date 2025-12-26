@@ -150,7 +150,7 @@ export default function SettingsPage() {
           <TouchableOpacity 
             style={styles.shareCard}
             onPress={async () => {
-              const appUrl = 'https://kwai-family.preview.emergentagent.com';
+              const appUrl = 'https://agency-reborn-1.preview.emergentagent.com';
               const shareData = {
                 title: 'تطبيق وكالة عزّت التركي',
                 text: '📱 تطبيق وكالة عزّت التركي\n\n🔗 حمّل التطبيق الآن:\n',

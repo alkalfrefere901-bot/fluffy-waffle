@@ -10,7 +10,7 @@ export default function AboutPage() {
   const { colors, isDark } = useTheme();
 
   const handleShare = async () => {
-    const appUrl = 'https://kwai-family.preview.emergentagent.com';
+    const appUrl = 'https://agency-reborn-1.preview.emergentagent.com';
     const shareData = {
       title: 'تطبيق وكالة عزّت التركي',
       text: '📱 تطبيق وكالة عزّت التركي\n\n🔗 حمّل التطبيق الآن:\n',
@@ -101,13 +101,13 @@ export default function AboutPage() {
           <TouchableOpacity 
             style={styles.linkContent}
             onPress={async () => {
-              const appUrl = 'https://kwai-family.preview.emergentagent.com';
+              const appUrl = 'https://agency-reborn-1.preview.emergentagent.com';
               const Clipboard = await import('expo-clipboard');
               await Clipboard.setStringAsync(appUrl);
               Alert.alert('تم النسخ!', 'تم نسخ رابط التطبيق بنجاح');
             }}
           >
-            <Text style={styles.linkText}>https://kwai-family.preview.emergentagent.com</Text>
+            <Text style={styles.linkText}>https://agency-reborn-1.preview.emergentagent.com</Text>
             <MaterialIcons name="content-copy" size={20} color={colors.primary} />
           </TouchableOpacity>
           <Text style={styles.linkHint}>اضغط لنسخ الرابط</Text>
