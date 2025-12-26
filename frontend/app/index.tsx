@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Platform, Image } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Platform, Image, Linking } from 'react-native';
 import { useRouter } from 'expo-router';
 import { MaterialIcons, MaterialCommunityIcons, FontAwesome5, Ionicons } from '@expo/vector-icons';
 import { StatusBar } from 'expo-status-bar';
@@ -37,15 +37,16 @@ export default function HomeScreen() {
       iconLibrary: 'FontAwesome5',
       color: '#9C27B0',
       route: '/videos'
-    },
-    {
-      title: 'تواصل معنا',
-      icon: 'headset',
-      iconLibrary: 'MaterialIcons',
-      color: '#2196F3',
-      route: '/contact'
     }
   ];
+
+  const openWhatsApp = () => {
+    Linking.openURL('https://wa.me/201008072230');
+  };
+
+  const openKwai = () => {
+    Linking.openURL('https://k.kwai.com/u/@Ezzat-El-Turkey/1C13tdZQ');
+  };
 
   const renderIcon = (item: any) => {
     const iconSize = 28;
@@ -104,6 +105,35 @@ export default function HomeScreen() {
             </TouchableOpacity>
           ))}
         </View>
+
+        {/* Contact Section */}
+        <View style={styles.contactSection}>
+          <View style={styles.contactHeader}>
+            <MaterialIcons name="contact-phone" size={24} color="#FFA500" />
+            <Text style={styles.contactTitle}>تواصل مع الوكيل</Text>
+          </View>
+          
+          {/* WhatsApp Button */}
+          <TouchableOpacity 
+            style={styles.whatsappButton}
+            onPress={openWhatsApp}
+            activeOpacity={0.8}
+          >
+            <FontAwesome5 name="whatsapp" size={24} color="#FFF" />
+            <Text style={styles.contactButtonText}>التواصل على الواتس</Text>
+          </TouchableOpacity>
+
+          {/* Kwai Button */}
+          <TouchableOpacity 
+            style={styles.kwaiButton}
+            onPress={openKwai}
+            activeOpacity={0.8}
+          >
+            <MaterialCommunityIcons name="star-circle" size={24} color="#FFF" />
+            <Text style={styles.contactButtonText}>التواصل على كواي</Text>
+          </TouchableOpacity>
+        </View>
+
       </ScrollView>
     </View>
   );
