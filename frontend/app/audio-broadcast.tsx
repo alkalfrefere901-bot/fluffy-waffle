@@ -72,7 +72,7 @@ export default function AudioBroadcastScreen() {
             <Text style={styles.ruleNumber}>1/</Text>
             <Text style={styles.ruleText}>
               افتح الايف بتاعك يومياً ساعة ونص متواصلين{'\n'}
-              (تقدر تكمل ساعتين او ثلاثة طول ما في عندك ناس بالايف)
+              (تقدر تكمل ساعتين أو ثلاثة طول ما في عندك ناس بالايف)
             </Text>
           </View>
 
@@ -93,14 +93,14 @@ export default function AudioBroadcastScreen() {
           <View style={styles.ruleItem}>
             <Text style={styles.ruleNumber}>4/</Text>
             <Text style={styles.ruleText}>
-              لو مش معاك تليفون تاني وعايز تلعب بحساب اللي بالوكالة يبقى الحل تتعرف على ناس ثقة وتلعب وترمي عليهم بشرط يردوا ليك الدعم بنفس قيمته (تبادل) ممكن كمان لضمان رجوع الدعم كامل (تتواصل معايا وتقولي عايز اعمل تبادل)
+              لو مش معاك تليفون تاني وعايز تلعب بحساب اللي بالوكالة يبقى الحل تتعرف على ناس ثقة وتلعب وترمي عليهم بشرط يردوا ليك الدعم بنفس قيمته (تبادل) ممكن كمان لضمان رجوع الدعم كامل (تتواصل معايا وتقولي عايز أعمل تبادل)
             </Text>
           </View>
 
           <View style={styles.ruleItem}>
             <Text style={styles.ruleNumber}>5/</Text>
             <Text style={styles.ruleText}>
-              أي مذيع عايز يكسب فلوس ممنوع تفك الكوينات أو الدولارات ماسات لان في حالة فكهم ماسات مش هتستلمهم فلوس
+              أي مذيع عايز يكسب فلوس ممنوع تفك الكوينات أو الدولارات ماسات لأن في حالة فكهم ماسات مش هتستلمهم فلوس
             </Text>
           </View>
 
@@ -172,9 +172,18 @@ export default function AudioBroadcastScreen() {
 
           <Text style={styles.footerText}>أي استفسار تحت أمركم</Text>
           
-          <Text style={styles.footerText}>
+          <Text style={styles.footerTextHighlight}>
             لمزيد من التوضيح تقدر تدخل إلى قسم الفيديوهات وتشاهد الشرح صوت وصورة
           </Text>
+
+          {/* Videos Button */}
+          <TouchableOpacity 
+            style={styles.videosButton} 
+            onPress={() => router.push('/videos')}
+          >
+            <MaterialIcons name="video-library" size={24} color="#FFF" />
+            <Text style={styles.videosButtonText}>قسم الفيديوهات</Text>
+          </TouchableOpacity>
         </View>
 
       </ScrollView>
@@ -354,5 +363,27 @@ const styles = StyleSheet.create({
     color: '#AAA',
     textAlign: 'center',
     marginTop: 12,
+  },
+  footerTextHighlight: {
+    fontSize: 14,
+    color: '#FFA500',
+    textAlign: 'center',
+    marginTop: 8,
+    fontWeight: 'bold',
+  },
+  videosButton: {
+    backgroundColor: '#9C27B0',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 14,
+    borderRadius: 8,
+    marginTop: 16,
+  },
+  videosButtonText: {
+    color: '#FFF',
+    fontSize: 16,
+    fontWeight: 'bold',
+    marginLeft: 8,
   },
 });
