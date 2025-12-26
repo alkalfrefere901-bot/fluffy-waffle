@@ -174,6 +174,16 @@ const createStyles = (colors: any) => StyleSheet.create({
     marginLeft: 20,
     textAlign: 'right',
   },
+  logoContainer: {
+    alignItems: 'center',
+    marginVertical: 30,
+    paddingHorizontal: 20,
+  },
+  logoImage: {
+    width: 250,
+    height: 250,
+    borderRadius: 125,
+  },
   footer: {
     alignItems: 'center',
     marginTop: 30,
