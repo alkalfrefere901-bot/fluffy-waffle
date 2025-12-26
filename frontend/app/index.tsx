@@ -200,8 +200,8 @@ const createStyles = (colors: any) => StyleSheet.create({
     paddingBottom: 30,
   },
   menuContainer: {
-    padding: 16,
-    paddingBottom: 8,
+    paddingHorizontal: 16,
+    paddingTop: 16,
   },
   menuCard: {
     backgroundColor: '#2D2D2D',
