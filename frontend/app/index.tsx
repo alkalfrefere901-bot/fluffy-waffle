@@ -104,38 +104,23 @@ export default function HomeScreen() {
               </View>
             </TouchableOpacity>
           ))}
-        </View>
 
-        {/* Contact Section */}
-        <View style={styles.contactSection}>
-          <View style={styles.contactHeader}>
-            <MaterialIcons name="headset-mic" size={24} color="#FFA500" />
-            <Text style={styles.contactTitle}>تواصل معنا</Text>
-          </View>
-          
-          {/* WhatsApp Button */}
-          <TouchableOpacity 
-            style={styles.whatsappButton}
-            onPress={openWhatsApp}
-            activeOpacity={0.8}
+          {/* Contact Us Menu Item */}
+          <TouchableOpacity
+            style={styles.menuCard}
+            onPress={() => router.push('/contact')}
+            activeOpacity={0.7}
           >
-            <FontAwesome5 name="whatsapp" size={24} color="#FFF" />
-            <Text style={styles.contactButtonText}>التواصل على الواتس</Text>
+            <View style={styles.menuCardContent}>
+              <View style={styles.iconContainer}>
+                <MaterialIcons name="headset-mic" size={28} color="#2196F3" />
+              </View>
+              <Text style={styles.menuCardTitle}>تواصل معنا</Text>
+              <MaterialIcons name="chevron-left" size={24} color="#666" />
+            </View>
           </TouchableOpacity>
 
-          {/* Kwai Button */}
-          <TouchableOpacity 
-            style={styles.kwaiButton}
-            onPress={openKwai}
-            activeOpacity={0.8}
-          >
-            <MaterialCommunityIcons name="star-circle" size={24} color="#FFF" />
-            <Text style={styles.contactButtonText}>التواصل على كواي</Text>
-          </TouchableOpacity>
-        </View>
-
-        {/* App Guide Section */}
-        <View style={styles.menuContainer}>
+          {/* App Guide Menu Item */}
           <TouchableOpacity
             style={styles.menuCard}
             onPress={() => router.push('/app-guide')}
@@ -150,7 +135,6 @@ export default function HomeScreen() {
             </View>
           </TouchableOpacity>
         </View>
-
       </ScrollView>
     </View>
   );
