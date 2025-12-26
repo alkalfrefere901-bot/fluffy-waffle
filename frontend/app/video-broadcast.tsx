@@ -13,6 +13,10 @@ export default function VideoBroadcastScreen() {
     Linking.openURL('https://k.kwai.com/p/CLwZEv5T');
   };
 
+  const openIntroVideo = () => {
+    Linking.openURL('https://k.kwai.com/p/uCvKHZZI');
+  };
+
   return (
     <View style={styles.container}>
       <StatusBar style="light" />
@@ -45,6 +49,12 @@ export default function VideoBroadcastScreen() {
               (شاهد الفيديو لمعرفة ماذا تقول بالفيديو التعريفي)
             </Text>
           </View>
+
+          {/* Intro Video Link */}
+          <TouchableOpacity style={styles.introVideoButton} onPress={openIntroVideo}>
+            <MaterialIcons name="play-circle-filled" size={24} color="#FFF" />
+            <Text style={styles.videoButtonText}>طريقة تقديم فيديو تعريفي</Text>
+          </TouchableOpacity>
           
           <Text style={styles.paragraph}>
             تواصل معنا وسنقوم برفع طلبك بالسيستم المرئي
