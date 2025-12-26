@@ -16,7 +16,7 @@ export default function VideosPage() {
         <TouchableOpacity onPress={() => router.back()} style={styles.backButton}>
           <MaterialIcons name="arrow-back-ios" size={24} color="#FFF" />
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>معرض فيديوهات 3D</Text>
+        <Text style={styles.headerTitle}>فيديوهات لكامل الشرح عن الوكالة</Text>
       </View>
 
       <View style={styles.content}>
