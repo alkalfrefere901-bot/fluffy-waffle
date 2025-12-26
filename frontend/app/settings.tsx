@@ -76,7 +76,8 @@ export default function SettingsPage() {
       </View>
 
       <ScrollView style={styles.content} contentContainerStyle={styles.contentContainer}>
-        {/* Profile Card */}\n        <TouchableOpacity style={styles.profileCard} onPress={() => router.push('/settings/profile')}>
+        {/* Profile Card */}
+        <TouchableOpacity style={styles.profileCard} onPress={() => router.push('/settings/profile')}>
           <View style={styles.avatarContainer}>
             <MaterialIcons name="account-circle" size={60} color={colors.primary} />
           </View>
