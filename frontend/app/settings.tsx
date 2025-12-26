@@ -1,15 +1,13 @@
 import React from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Platform, Alert, Linking } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Platform, Linking } from 'react-native';
 import { useRouter } from 'expo-router';
 import { MaterialIcons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { StatusBar } from 'expo-status-bar';
 import { useTheme } from './contexts/ThemeContext';
-import { useApp } from './contexts/AppContext';
 
 export default function SettingsPage() {
   const router = useRouter();
   const { colors, isDark } = useTheme();
-  const { userProfile } = useApp();
 
   const settingsSections = [
     {
@@ -41,51 +39,11 @@ export default function SettingsPage() {
           route: '/settings/appearance',
           color: '#AB47BC',
         },
-        {
-          icon: 'translate',
-          iconLib: 'MaterialIcons',
-          label: 'اللغة والمنطقة',
-          route: '/settings/language',
-          color: '#26A69A',
-        },
-      ],
-    },
-    {
-      title: 'التطبيق',
-      items: [
-        {
-          icon: 'settings-applications',
-          iconLib: 'MaterialIcons',
-          label: 'إعدادات التطبيق',
-          route: '/settings/app-settings',
-          color: '#66BB6A',
-        },
-        {
-          icon: 'shield-check',
-          iconLib: 'MaterialCommunityIcons',
-          label: 'الخصوصية والأمان',
-          route: '/settings/privacy',
-          color: '#EF5350',
-        },
       ],
     },
     {
       title: 'المساعدة',
       items: [
-        {
-          icon: 'help-circle',
-          iconLib: 'MaterialCommunityIcons',
-          label: 'المساعدة والدعم',
-          route: '/settings/support',
-          color: '#5C6BC0',
-        },
-        {
-          icon: 'star',
-          iconLib: 'MaterialIcons',
-          label: 'التقييم والمشاركة',
-          route: '/settings/rate',
-          color: '#FFD54F',
-        },
         {
           icon: 'info',
           iconLib: 'MaterialIcons',
@@ -99,7 +57,7 @@ export default function SettingsPage() {
 
   const handleWhatsAppContact = () => {
     Linking.openURL('https://wa.me/201008072230').catch(() => {
-      Alert.alert('خطأ', 'لا يمكن فتح الواتساب');
+      console.log('Cannot open WhatsApp');
     });
   };
 
@@ -118,17 +76,16 @@ export default function SettingsPage() {
       </View>
 
       <ScrollView style={styles.content} contentContainerStyle={styles.contentContainer}>
-        {/* Profile Card */}
-        <TouchableOpacity style={styles.profileCard} onPress={() => router.push('/settings/profile')}>
+        {/* Profile Card */}\n        <TouchableOpacity style={styles.profileCard} onPress={() => router.push('/settings/profile')}>
           <View style={styles.avatarContainer}>
             <MaterialIcons name="account-circle" size={60} color={colors.primary} />
           </View>
           <View style={styles.profileInfo}>
-            <Text style={styles.profileName}>{userProfile.name}</Text>
-            <Text style={styles.profileLevel}>{userProfile.membershipLevel}</Text>
+            <Text style={styles.profileName}>عضو جديد</Text>
+            <Text style={styles.profileLevel}>عضو</Text>
             <View style={styles.statusBadge}>
-              <View style={[styles.statusDot, { backgroundColor: userProfile.isActive ? '#66BB6A' : '#EF5350' }]} />
-              <Text style={styles.statusText}>{userProfile.isActive ? 'نشط' : 'غير نشط'}</Text>
+              <View style={[styles.statusDot, { backgroundColor: '#66BB6A' }]} />
+              <Text style={styles.statusText}>نشط</Text>
             </View>
           </View>
           <MaterialIcons name="edit" size={24} color={colors.textSecondary} />
