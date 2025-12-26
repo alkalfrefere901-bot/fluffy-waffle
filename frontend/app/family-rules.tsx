@@ -4,9 +4,11 @@ import { useRouter } from 'expo-router';
 import { MaterialIcons } from '@expo/vector-icons';
 import { StatusBar } from 'expo-status-bar';
 import * as Clipboard from 'expo-clipboard';
+import { useTheme } from './contexts/ThemeContext';
 
 export default function FamilyRulesPage() {
   const router = useRouter();
+  const { colors, isDark } = useTheme();
 
   const rules = [
     '1. روح الأخوة والتعاون هي الأساس.',
@@ -28,9 +30,11 @@ export default function FamilyRulesPage() {
     Alert.alert('تم النسخ', `تم نسخ النص: ${text}`);
   };
 
+  const styles = createStyles(colors);
+
   return (
     <View style={styles.container}>
-      <StatusBar style="light" />
+      <StatusBar style={isDark ? 'light' : 'dark'} />
       
       {/* Header */}
       <View style={styles.header}>
@@ -48,7 +52,7 @@ export default function FamilyRulesPage() {
         {/* Rules List */}
         {rules.map((rule, index) => (
           <View key={index} style={styles.ruleItem}>
-            <MaterialIcons name="circle" size={10} color="#FFA726" style={styles.bullet} />
+            <MaterialIcons name="circle" size={10} color={colors.warning} style={styles.bullet} />
             <Text style={styles.ruleText}>{rule}</Text>
           </View>
         ))}
@@ -64,7 +68,7 @@ export default function FamilyRulesPage() {
               onPress={() => copyToClipboard(text)}
               activeOpacity={0.7}
             >
-              <MaterialIcons name="content-copy" size={15} color="#66BB6A" style={styles.copyIcon} />
+              <MaterialIcons name="content-copy" size={15} color={colors.success} style={styles.copyIcon} />
               <Text style={styles.copyableText}>{text}</Text>
             </TouchableOpacity>
           ))}
@@ -74,13 +78,13 @@ export default function FamilyRulesPage() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: any) => StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#121212',
+    backgroundColor: colors.background,
   },
   header: {
-    backgroundColor: '#4A148C',
+    backgroundColor: colors.primary,
     paddingTop: Platform.OS === 'ios' ? 60 : 40,
     paddingBottom: 16,
     paddingHorizontal: 16,
@@ -107,13 +111,13 @@ const styles = StyleSheet.create({
   motto: {
     fontSize: 20,
     fontWeight: 'bold',
-    color: '#FFA726',
+    color: colors.warning,
     textAlign: 'center',
     marginBottom: 15,
   },
   divider: {
     height: 1,
-    backgroundColor: '#616161',
+    backgroundColor: colors.border,
     marginBottom: 20,
   },
   ruleItem: {
@@ -128,26 +132,26 @@ const styles = StyleSheet.create({
   ruleText: {
     flex: 1,
     fontSize: 16,
-    color: '#FFF',
+    color: colors.text,
     lineHeight: 24,
     textAlign: 'right',
   },
   profileSection: {
     marginTop: 20,
     borderWidth: 1,
-    borderColor: '#FFA726',
+    borderColor: colors.warning,
     borderRadius: 10,
     padding: 15,
   },
   profileTitle: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#FFF',
+    color: colors.text,
     textAlign: 'center',
     marginBottom: 15,
   },
   copyableCard: {
-    backgroundColor: 'rgba(255, 255, 255, 0.1)',
+    backgroundColor: colors.card,
     padding: 12,
     borderRadius: 8,
     flexDirection: 'row',
@@ -160,7 +164,7 @@ const styles = StyleSheet.create({
   },
   copyableText: {
     fontSize: 16,
-    color: '#66BB6A',
+    color: colors.success,
     textAlign: 'center',
   },
 });

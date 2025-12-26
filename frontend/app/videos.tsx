@@ -3,13 +3,17 @@ import { View, Text, StyleSheet, TouchableOpacity, Platform } from 'react-native
 import { useRouter } from 'expo-router';
 import { MaterialIcons } from '@expo/vector-icons';
 import { StatusBar } from 'expo-status-bar';
+import { useTheme } from './contexts/ThemeContext';
 
 export default function VideosPage() {
   const router = useRouter();
+  const { colors, isDark } = useTheme();
+
+  const styles = createStyles(colors);
 
   return (
     <View style={styles.container}>
-      <StatusBar style="light" />
+      <StatusBar style={isDark ? 'light' : 'dark'} />
       
       {/* Header */}
       <View style={styles.header}>
@@ -20,7 +24,7 @@ export default function VideosPage() {
       </View>
 
       <View style={styles.content}>
-        <MaterialIcons name="video-library" size={80} color="#424242" style={styles.icon} />
+        <MaterialIcons name="video-library" size={80} color={colors.textSecondary} style={styles.icon} />
         <Text style={styles.comingSoonText}>سيتم إضافة الفيديوهات قريباً</Text>
         <Text style={styles.followText}>تابع حساب تيسلا للمشاهدة</Text>
       </View>
@@ -28,13 +32,13 @@ export default function VideosPage() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: any) => StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#121212',
+    backgroundColor: colors.background,
   },
   header: {
-    backgroundColor: '#4A148C',
+    backgroundColor: colors.primary,
     paddingTop: Platform.OS === 'ios' ? 60 : 40,
     paddingBottom: 16,
     paddingHorizontal: 16,
@@ -63,13 +67,13 @@ const styles = StyleSheet.create({
   },
   comingSoonText: {
     fontSize: 18,
-    color: '#FFF',
+    color: colors.text,
     marginBottom: 8,
     textAlign: 'center',
   },
   followText: {
     fontSize: 16,
-    color: '#757575',
+    color: colors.textSecondary,
     textAlign: 'center',
   },
 });

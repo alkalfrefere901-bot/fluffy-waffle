@@ -3,9 +3,11 @@ import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Platform } from '
 import { useRouter } from 'expo-router';
 import { MaterialIcons } from '@expo/vector-icons';
 import { StatusBar } from 'expo-status-bar';
+import { useTheme } from './contexts/ThemeContext';
 
 export default function AgencyRulesPage() {
   const router = useRouter();
+  const { colors, isDark } = useTheme();
 
   const rules = [
     {
@@ -38,9 +40,11 @@ export default function AgencyRulesPage() {
     }
   ];
 
+  const styles = createStyles(colors);
+
   return (
     <View style={styles.container}>
-      <StatusBar style="light" />
+      <StatusBar style={isDark ? 'light' : 'dark'} />
       
       {/* Header */}
       <View style={styles.header}>
@@ -65,13 +69,13 @@ export default function AgencyRulesPage() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: any) => StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#121212',
+    backgroundColor: colors.background,
   },
   header: {
-    backgroundColor: '#4A148C',
+    backgroundColor: colors.primary,
     paddingTop: Platform.OS === 'ios' ? 60 : 40,
     paddingBottom: 16,
     paddingHorizontal: 16,
@@ -96,7 +100,7 @@ const styles = StyleSheet.create({
     padding: 15,
   },
   ruleCard: {
-    backgroundColor: '#2C2C2C',
+    backgroundColor: colors.card,
     borderRadius: 10,
     padding: 15,
     marginBottom: 15,
@@ -109,7 +113,7 @@ const styles = StyleSheet.create({
   ruleTitle: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#FFA726',
+    color: colors.warning,
     flex: 1,
     textAlign: 'right',
   },
@@ -119,7 +123,7 @@ const styles = StyleSheet.create({
   },
   ruleContent: {
     fontSize: 16,
-    color: '#FFF',
+    color: colors.text,
     lineHeight: 24,
     textAlign: 'right',
   },
