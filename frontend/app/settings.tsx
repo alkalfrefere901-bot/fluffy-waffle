@@ -345,6 +345,21 @@ const createStyles = (colors: any) => StyleSheet.create({
     color: colors.text,
     textAlign: 'right',
   },
+  shareCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: colors.card,
+    padding: 16,
+    borderRadius: 12,
+    borderWidth: 2,
+    borderColor: colors.info + '40',
+  },
+  appLink: {
+    fontSize: 13,
+    color: colors.info,
+    textAlign: 'right',
+    fontWeight: '600',
+  },
   versionContainer: {
     alignItems: 'center',
     marginTop: 20,
