@@ -219,6 +219,16 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     marginTop: 16,
   },
+  introVideoButton: {
+    backgroundColor: '#FF6B35',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 12,
+    borderRadius: 8,
+    marginTop: 8,
+    marginBottom: 16,
+  },
   videoButtonText: {
     color: '#FFF',
     fontSize: 14,
