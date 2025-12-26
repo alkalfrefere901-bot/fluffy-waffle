@@ -112,17 +112,26 @@ const createStyles = (colors: any) => StyleSheet.create({
   header: {
     backgroundColor: colors.primary,
     paddingTop: Platform.OS === 'ios' ? 60 : 40,
-    paddingBottom: 16,
+    paddingBottom: 20,
     paddingHorizontal: 16,
-    flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
   },
   headerTitle: {
-    fontSize: 22,
+    fontSize: 24,
     fontWeight: 'bold',
     color: '#FFF',
     textAlign: 'center',
+    marginBottom: 15,
+  },
+  headerLogoContainer: {
+    alignItems: 'center',
+  },
+  headerLogo: {
+    width: 180,
+    height: 180,
+    borderRadius: 90,
+    borderWidth: 3,
+    borderColor: '#FFF',
   },
   settingsButton: {
     position: 'absolute',
