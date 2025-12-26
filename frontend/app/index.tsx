@@ -23,7 +23,7 @@ export default function HomeScreen() {
       route: '/family-rules'
     },
     {
-      title: 'معرض فيديوهات 3D',
+      title: 'فيديوهات لكامل الشرح عن الوكالة',
       icon: 'movie-creation',
       iconLibrary: 'MaterialIcons',
       color: '#AB47BC',
