@@ -10,12 +10,30 @@ export default function AboutPage() {
   const { colors, isDark } = useTheme();
 
   const handleShare = async () => {
+    const appUrl = 'https://kwai-family.preview.emergentagent.com';
+    const shareData = {
+      title: 'تطبيق وكالة عزّت التركي',
+      text: '📱 تطبيق وكالة عزّت التركي\n\n🔗 حمّل التطبيق الآن:\n',
+      url: appUrl,
+    };
+
     try {
-      await Share.share({
-        message: 'تطبيق وكالة عزّت التركي - رفيقك في رحلة النجاح على كواي',
-      });
-    } catch (error) {
-      console.log(error);
+      // Try to use native Web Share API
+      if (typeof navigator !== 'undefined' && navigator.share) {
+        await navigator.share(shareData);
+      } else {
+        // Fallback to React Native Share
+        await Share.share({
+          message: `📱 تطبيق وكالة عزّت التركي\n\n🔗 حمّل التطبيق الآن:\n${appUrl}\n\n🏆 وكالة عزّت التركي © 2025`,
+        });
+      }
+    } catch (error: any) {
+      // User cancelled or error - show copy fallback
+      if (error.name !== 'AbortError') {
+        const Clipboard = await import('expo-clipboard');
+        await Clipboard.setStringAsync(appUrl);
+        Alert.alert('تم النسخ!', 'تم نسخ رابط التطبيق بنجاح');
+      }
     }
   };
 
