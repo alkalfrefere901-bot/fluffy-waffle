@@ -1,12 +1,14 @@
 import React from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Platform, Alert, Linking } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Platform, Alert, Linking, Switch } from 'react-native';
 import { useRouter } from 'expo-router';
 import { MaterialIcons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { StatusBar } from 'expo-status-bar';
 import * as Clipboard from 'expo-clipboard';
+import { useTheme } from './contexts/ThemeContext';
 
 export default function SettingsPage() {
   const router = useRouter();
+  const { colors, isDark, themeMode, toggleTheme } = useTheme();
 
   const contacts = [
     {
@@ -55,54 +57,92 @@ export default function SettingsPage() {
     );
   };
 
+  const handleThemeChange = (value: boolean) => {
+    toggleTheme(value ? 'dark' : 'light');
+  };
+
+  const styles = createStyles(colors);
+
   return (
     <View style={styles.container}>
-      <StatusBar style="light" />
+      <StatusBar style={isDark ? 'light' : 'dark'} />
       
       {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity onPress={() => router.back()} style={styles.backButton}>
           <MaterialIcons name="arrow-back-ios" size={24} color="#FFF" />
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>معلومات التواصل</Text>
+        <Text style={styles.headerTitle}>الإعدادات</Text>
       </View>
 
       <ScrollView style={styles.content} contentContainerStyle={styles.contentContainer}>
-        {contacts.map((contact, index) => (
-          <View key={index}>
-            <TouchableOpacity
-              style={styles.contactCard}
-              onPress={() => handleLinkPress(contact.link, contact.title)}
-              activeOpacity={0.7}
-            >
-              <View style={[styles.iconContainer, { backgroundColor: contact.color + '20' }]}>
-                {contact.iconLibrary === 'MaterialIcons' ? (
-                  <MaterialIcons name={contact.icon as any} size={40} color={contact.color} />
-                ) : (
-                  <MaterialCommunityIcons name={contact.icon as any} size={40} color={contact.color} />
-                )}
+        {/* Theme Section */}
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>المظهر</Text>
+          <View style={styles.settingCard}>
+            <View style={styles.settingRow}>
+              <MaterialIcons name="brightness-6" size={24} color={colors.warning} />
+              <View style={styles.settingInfo}>
+                <Text style={styles.settingTitle}>الوضع الداكن</Text>
+                <Text style={styles.settingSubtitle}>
+                  {isDark ? 'مفعّل' : 'غير مفعّل'}
+                </Text>
               </View>
-              <View style={styles.contactInfo}>
-                <Text style={styles.contactTitle}>{contact.title}</Text>
-                <Text style={styles.contactSubtitle}>{contact.subtitle}</Text>
-              </View>
-              <MaterialIcons name="arrow-forward-ios" size={18} color="#BDBDBD" />
-            </TouchableOpacity>
-            {index < contacts.length - 1 && <View style={styles.divider} />}
+              <Switch
+                value={themeMode === 'dark'}
+                onValueChange={handleThemeChange}
+                trackColor={{ false: colors.border, true: colors.primary }}
+                thumbColor={isDark ? '#FFF' : '#f4f3f4'}
+              />
+            </View>
           </View>
-        ))}
+        </View>
+
+        {/* Contacts Section */}
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>معلومات التواصل</Text>
+          {contacts.map((contact, index) => (
+            <View key={index}>
+              <TouchableOpacity
+                style={styles.contactCard}
+                onPress={() => handleLinkPress(contact.link, contact.title)}
+                activeOpacity={0.7}
+              >
+                <View style={[styles.iconContainer, { backgroundColor: contact.color + '20' }]}>
+                  {contact.iconLibrary === 'MaterialIcons' ? (
+                    <MaterialIcons name={contact.icon as any} size={40} color={contact.color} />
+                  ) : (
+                    <MaterialCommunityIcons name={contact.icon as any} size={40} color={contact.color} />
+                  )}
+                </View>
+                <View style={styles.contactInfo}>
+                  <Text style={styles.contactTitle}>{contact.title}</Text>
+                  <Text style={styles.contactSubtitle}>{contact.subtitle}</Text>
+                </View>
+                <MaterialIcons name="arrow-forward-ios" size={18} color={colors.textSecondary} />
+              </TouchableOpacity>
+              {index < contacts.length - 1 && <View style={styles.divider} />}
+            </View>
+          ))}
+        </View>
+
+        {/* App Info */}
+        <View style={styles.appInfo}>
+          <Text style={styles.appInfoText}>تطبيق وكالة عزت</Text>
+          <Text style={styles.appInfoText}>الإصدار 1.0.0</Text>
+        </View>
       </ScrollView>
     </View>
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: any) => StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#121212',
+    backgroundColor: colors.background,
   },
   header: {
-    backgroundColor: '#4A148C',
+    backgroundColor: colors.primary,
     paddingTop: Platform.OS === 'ios' ? 60 : 40,
     paddingBottom: 16,
     paddingHorizontal: 16,
@@ -126,10 +166,48 @@ const styles = StyleSheet.create({
   contentContainer: {
     padding: 20,
   },
+  section: {
+    marginBottom: 24,
+  },
+  sectionTitle: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: colors.textSecondary,
+    marginBottom: 12,
+    textAlign: 'right',
+  },
+  settingCard: {
+    backgroundColor: colors.card,
+    borderRadius: 12,
+    padding: 16,
+  },
+  settingRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  settingInfo: {
+    flex: 1,
+    marginLeft: 12,
+  },
+  settingTitle: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: colors.text,
+    textAlign: 'right',
+    marginBottom: 4,
+  },
+  settingSubtitle: {
+    fontSize: 14,
+    color: colors.textSecondary,
+    textAlign: 'right',
+  },
   contactCard: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: 16,
+    backgroundColor: colors.card,
+    padding: 16,
+    borderRadius: 12,
+    marginBottom: 12,
   },
   iconContainer: {
     width: 60,
@@ -143,20 +221,30 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   contactTitle: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: '#FFF',
+    fontSize: 16,
+    fontWeight: '600',
+    color: colors.text,
     marginBottom: 4,
     textAlign: 'right',
   },
   contactSubtitle: {
     fontSize: 14,
-    color: '#9E9E9E',
+    color: colors.textSecondary,
     textAlign: 'right',
   },
   divider: {
     height: 1,
-    backgroundColor: '#424242',
+    backgroundColor: colors.border,
     marginVertical: 8,
+  },
+  appInfo: {
+    alignItems: 'center',
+    marginTop: 20,
+    opacity: 0.6,
+  },
+  appInfoText: {
+    fontSize: 12,
+    color: colors.textSecondary,
+    marginBottom: 4,
   },
 });

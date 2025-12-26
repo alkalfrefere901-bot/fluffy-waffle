@@ -3,9 +3,11 @@ import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Platform } from '
 import { useRouter } from 'expo-router';
 import { MaterialIcons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { StatusBar } from 'expo-status-bar';
+import { useTheme } from './contexts/ThemeContext';
 
 export default function HomeScreen() {
   const router = useRouter();
+  const { colors, isDark } = useTheme();
 
   const menuItems = [
     {
@@ -28,18 +30,27 @@ export default function HomeScreen() {
       iconLibrary: 'MaterialIcons',
       color: '#AB47BC',
       route: '/videos'
+    },
+    {
+      title: 'دليل التطبيق',
+      icon: 'book-open-variant',
+      iconLibrary: 'MaterialCommunityIcons',
+      color: '#26A69A',
+      route: '/app-guide'
     }
   ];
 
+  const styles = createStyles(colors);
+
   return (
     <View style={styles.container}>
-      <StatusBar style="light" />
+      <StatusBar style={isDark ? 'light' : 'dark'} />
       
       {/* Header */}
       <View style={styles.header}>
-        <Text style={styles.headerTitle}>وكالة عزت</Text>
-        <TouchableOpacity onPress={() => router.push('/settings')} style={styles.infoButton}>
-          <MaterialIcons name="info-outline" size={28} color="#FFF" />
+        <Text style={styles.headerTitle}>تطبيق وكالة عزت</Text>
+        <TouchableOpacity onPress={() => router.push('/settings')} style={styles.settingsButton}>
+          <MaterialIcons name="settings" size={28} color="#FFF" />
         </TouchableOpacity>
       </View>
 
@@ -68,7 +79,7 @@ export default function HomeScreen() {
                   <MaterialCommunityIcons name={item.icon as any} size={40} color={item.color} />
                 )}
                 <Text style={styles.menuCardTitle}>{item.title}</Text>
-                <MaterialIcons name="arrow-forward-ios" size={18} color="#BDBDBD" />
+                <MaterialIcons name="arrow-forward-ios" size={18} color={colors.textSecondary} />
               </View>
             </TouchableOpacity>
           ))}
@@ -76,21 +87,21 @@ export default function HomeScreen() {
 
         {/* Footer Logo */}
         <View style={styles.footer}>
-          <MaterialIcons name="shield" size={50} color="#757575" style={styles.footerIcon} />
-          <Text style={styles.footerText}>Ezzat Agency App</Text>
+          <MaterialIcons name="shield" size={50} color={colors.textSecondary} style={styles.footerIcon} />
+          <Text style={styles.footerText}>تطبيق وكالة عزت</Text>
         </View>
       </ScrollView>
     </View>
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: any) => StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#121212',
+    backgroundColor: colors.background,
   },
   header: {
-    backgroundColor: '#4A148C',
+    backgroundColor: colors.primary,
     paddingTop: Platform.OS === 'ios' ? 60 : 40,
     paddingBottom: 16,
     paddingHorizontal: 16,
@@ -104,7 +115,7 @@ const styles = StyleSheet.create({
     color: '#FFF',
     textAlign: 'center',
   },
-  infoButton: {
+  settingsButton: {
     position: 'absolute',
     right: 16,
     top: Platform.OS === 'ios' ? 60 : 40,
@@ -136,7 +147,7 @@ const styles = StyleSheet.create({
     padding: 20,
   },
   menuCard: {
-    backgroundColor: '#2C2C2C',
+    backgroundColor: colors.card,
     borderRadius: 15,
     marginBottom: 15,
     elevation: 5,
@@ -150,7 +161,7 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#FFF',
+    color: colors.text,
     marginLeft: 20,
     textAlign: 'right',
   },
@@ -163,7 +174,7 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   footerText: {
-    color: '#757575',
+    color: colors.textSecondary,
     fontSize: 14,
   },
 });
