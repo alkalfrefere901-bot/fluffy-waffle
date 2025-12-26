@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Platform, Image, Linking } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Platform, Image } from 'react-native';
 import { useRouter } from 'expo-router';
 import { MaterialIcons, MaterialCommunityIcons, FontAwesome5, Ionicons } from '@expo/vector-icons';
 import { StatusBar } from 'expo-status-bar';
@@ -39,14 +39,6 @@ export default function HomeScreen() {
       route: '/videos'
     }
   ];
-
-  const openWhatsApp = () => {
-    Linking.openURL('https://wa.me/201008072230');
-  };
-
-  const openKwai = () => {
-    Linking.openURL('https://k.kwai.com/u/@Ezzat-El-Turkey/1C13tdZQ');
-  };
 
   const renderIcon = (item: any) => {
     const iconSize = 28;
