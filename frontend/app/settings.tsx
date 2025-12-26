@@ -122,6 +122,28 @@ export default function SettingsPage() {
           </View>
         ))}
 
+        {/* Support Contact */}
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>الدعم الفني</Text>
+          <TouchableOpacity 
+            style={styles.supportCard}
+            onPress={() => {
+              Linking.openURL('tel:+96176084582').catch(() => {
+                Alert.alert('خطأ', 'لا يمكن إجراء المكالمة');
+              });
+            }}
+          >
+            <View style={[styles.iconContainer, { backgroundColor: '#66BB6A20' }]}>
+              <MaterialIcons name="phone" size={24} color="#66BB6A" />
+            </View>
+            <View style={styles.supportInfo}>
+              <Text style={styles.supportLabel}>للتواصل مع دعم التطبيق</Text>
+              <Text style={styles.supportPhone}>+96176084582</Text>
+            </View>
+            <MaterialIcons name="call" size={24} color={colors.success} />
+          </TouchableOpacity>
+        </View>
+
         {/* App Version */}
         <View style={styles.versionContainer}>
           <Text style={styles.versionText}>تطبيق وكالة عزت</Text>
