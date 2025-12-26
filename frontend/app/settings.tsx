@@ -274,6 +274,30 @@ const createStyles = (colors: any) => StyleSheet.create({
     color: colors.text,
     textAlign: 'right',
   },
+  supportCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: colors.card,
+    padding: 16,
+    borderRadius: 12,
+    borderWidth: 2,
+    borderColor: colors.success + '40',
+  },
+  supportInfo: {
+    flex: 1,
+  },
+  supportLabel: {
+    fontSize: 14,
+    color: colors.textSecondary,
+    textAlign: 'right',
+    marginBottom: 6,
+  },
+  supportPhone: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: colors.text,
+    textAlign: 'right',
+  },
   versionContainer: {
     alignItems: 'center',
     marginTop: 20,
