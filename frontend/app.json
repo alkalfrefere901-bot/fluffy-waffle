@@ -23,7 +23,18 @@
     "web": {
       "bundler": "metro",
       "output": "static",
-      "favicon": "./assets/images/favicon.png"
+      "favicon": "./assets/images/favicon.png",
+      "name": "تطبيق وكالة عزت",
+      "shortName": "وكالة عزت",
+      "lang": "ar",
+      "scope": "/",
+      "themeColor": "#E64A19",
+      "backgroundColor": "#121212",
+      "display": "standalone",
+      "orientation": "portrait",
+      "dir": "rtl",
+      "startUrl": "/",
+      "preferRelatedApplications": false
     },
     "plugins": [
       "expo-router",
